@@ -1,0 +1,2 @@
+GROQ_API=your api key
+CLASS_SUBJECT_NAME=class_12/biology
