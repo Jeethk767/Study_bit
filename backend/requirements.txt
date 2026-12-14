@@ -11,3 +11,9 @@ pyjwt==2.15.0
 pwdlib[argon2]==0.4.2
 python-multipart==0.0.32
 pypdf[crypto]==6.17.0
+
+# Phase 2: ingestion
+pymupdf==2.2
+chromadb-client==1.5.9          # HTTP client only; the server runs in its own container
+sentence-transformers==6.3.0
+torch==2.15.0                   # Docker installs the CPU-only build of this version first
