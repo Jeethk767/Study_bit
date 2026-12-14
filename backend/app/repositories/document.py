@@ -48,6 +48,25 @@ class DocumentRepository:
     def delete(self, document: Document) -> None:
         self.session.delete(document)
 
+    def chunk_counts(self, document_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, int]:
+        if not document_ids:
+            return {}
+        rows = self.session.execute(
+            select(Chunk.document_id, func.count())
+            .where(Chunk.document_id.in_(document_ids))
+            .group_by(Chunk.document_id)
+        )
+        return {doc_id: count for doc_id, count in rows}
+
+    def list_chunks(self, document_id: uuid.UUID, *, limit: int, offset: int) -> tuple[list[Chunk], int]:
+        total = (
+            self.session.scalar(select(func.count()).select_from(Chunk).where(Chunk.document_id == document_id)) or 0
+        )
+        items = self.session.scalars(
+            select(Chunk).where(Chunk.document_id == document_id).order_by(Chunk.ordinal).limit(limit).offset(offset)
+        )
+        return list(items), total
+
     def replace_chunks(self, document_id: uuid.UUID, chunks: Sequence[Chunk]) -> None:
         """Idempotent for retries: a re-run replaces whatever an earlier attempt wrote."""
         self.session.execute(delete(Chunk).where(Chunk.document_id == document_id))

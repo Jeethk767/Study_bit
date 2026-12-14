@@ -17,7 +17,7 @@ from app.core.errors import (
     ServiceUnavailableError,
     UnsupportedMediaTypeError,
 )
-from app.models import Document, DocumentStatus, IngestionJob, User
+from app.models import Chunk, Document, DocumentStatus, IngestionJob, User
 from app.repositories import DocumentRepository, IngestionJobRepository
 from app.services.pdf_inspection import check_pdf_signature, count_pdf_pages
 from app.storage import FileStorage, FileTooLargeError, StagedFile
@@ -141,6 +141,13 @@ class DocumentService:
         self, owner: User, *, status: DocumentStatus | None, limit: int, offset: int
     ) -> tuple[list[Document], int]:
         return self.documents.list_for_owner(owner.id, status=status, limit=limit, offset=offset)
+
+    def chunk_counts(self, documents: list[Document]) -> dict[uuid.UUID, int]:
+        return self.documents.chunk_counts([d.id for d in documents])
+
+    def list_chunks(self, owner: User, document_id: uuid.UUID, *, limit: int, offset: int) -> tuple[list[Chunk], int]:
+        document = self.get(owner, document_id)
+        return self.documents.list_chunks(document.id, limit=limit, offset=offset)
 
     # --- delete ---------------------------------------------------------------
 

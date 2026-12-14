@@ -80,12 +80,24 @@ def main() -> None:
         409,
     )
 
-    deadline = time.time() + 30
+    deadline = time.time() + 300  # the first run downloads the embedding model
     status = up["status"]
     while status not in ("completed", "failed") and time.time() < deadline:
         time.sleep(0.5)
         status = s.http.get(f"/api/documents/{doc_id}", headers=alice).json()["status"]
     s.check("worker processed the document", status == "completed", status)
+
+    doc = s.http.get(f"/api/documents/{doc_id}", headers=alice).json()
+    s.check("document was split into chunks", doc["chunk_count"] > 0, doc)
+    chunks = s.expect(
+        "GET /api/documents/{id}/chunks", s.http.get(f"/api/documents/{doc_id}/chunks", headers=alice), 200
+    ).json()
+    s.check("chunks have page numbers", all(c["page_start"] >= 1 for c in chunks["items"]), chunks["items"][:1])
+    first = chunks["items"][0]
+    print(
+        f"      → {doc['chunk_count']} chunks; chunk 0 (p.{first['page_start']}-{first['page_end']}): {first['text'][:80]}…"
+    )
+    s.expect("bob reads alice's chunks", s.http.get(f"/api/documents/{doc_id}/chunks", headers=bob), 404)
 
     listing = s.expect("GET /api/documents", s.http.get("/api/documents", headers=alice), 200).json()
     s.check("listing contains the document", [d["id"] for d in listing["items"]] == [doc_id], listing)

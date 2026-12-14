@@ -21,8 +21,10 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.core.config import Settings
 from app.models import Chunk, Document, DocumentStatus, JobStatus
 from app.repositories import DocumentRepository, IngestionJobRepository
-from app.services.ingestion.pipeline import IngestionError, IngestionPipeline, IngestionResult
+from app.services.ingestion.errors import IngestionError
+from app.services.ingestion.pipeline import IngestionInput, IngestionPipeline, IngestionResult
 from app.storage import FileStorage
+from app.vectorstore import VectorStoreError
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +39,7 @@ def utcnow() -> datetime:
 class ClaimedJob:
     job_id: uuid.UUID
     document_id: uuid.UUID
+    owner_id: uuid.UUID
     storage_key: str
     attempt: int
     max_attempts: int
@@ -68,9 +71,14 @@ class IngestionWorker:
             "Processing document %s (attempt %d/%d)", claimed.document_id, claimed.attempt, claimed.max_attempts
         )
         try:
-            result = self.pipeline.run(claimed.document_id, self.storage.local_path(claimed.storage_key))
-        except IngestionError as exc:
+            result = self.pipeline.run(
+                IngestionInput(claimed.document_id, claimed.owner_id, self.storage.local_path(claimed.storage_key))
+            )
+        except IngestionError as exc:  # a problem with the file itself
             self._record_failure(claimed, str(exc))
+        except VectorStoreError as exc:  # infrastructure: worth retrying
+            logger.warning("Vector store error for document %s: %s", claimed.document_id, exc)
+            self._record_failure(claimed, "The search index was unavailable")
         except Exception:
             logger.exception("Unexpected ingestion error for document %s", claimed.document_id)
             self._record_failure(claimed, GENERIC_FAILURE)
@@ -98,7 +106,9 @@ class IngestionWorker:
             document.processing_started_at = now
             document.error_message = None
             session.commit()  # release the row lock while the (slow) pipeline runs
-            return ClaimedJob(job.id, document.id, document.storage_key, job.attempts, job.max_attempts)
+            return ClaimedJob(
+                job.id, document.id, document.owner_id, document.storage_key, job.attempts, job.max_attempts
+            )
 
     def _record_success(self, claimed: ClaimedJob, result: IngestionResult) -> None:
         now = self.clock()
@@ -106,11 +116,13 @@ class IngestionWorker:
             job = IngestionJobRepository(session).get(claimed.job_id, for_update=True)
             if job is None:
                 logger.info("Document %s was deleted during processing; discarding results", claimed.document_id)
+                self._discard(claimed.document_id)
                 return
             DocumentRepository(session).replace_chunks(
                 claimed.document_id,
                 [
                     Chunk(
+                        id=c.id,
                         document_id=claimed.document_id,
                         ordinal=c.ordinal,
                         text=c.text,
@@ -128,11 +140,25 @@ class IngestionWorker:
                 claimed.document_id,
                 status=DocumentStatus.COMPLETED,
                 page_count=result.page_count,
+                pages_without_text=result.pages_without_text,
+                embedding_model=result.embedding_model,
+                chunking_version=result.chunking_version,
                 processed_at=now,
                 error_message=None,
             )
-            session.commit()
+            try:
+                session.commit()
+            except Exception:
+                # Postgres didn't take the chunks, so the vectors just written point at nothing.
+                session.rollback()
+                self._discard(claimed.document_id)
+                raise
         logger.info("Document %s processed (%d chunks)", claimed.document_id, len(result.chunks))
+
+    def _discard(self, document_id: uuid.UUID) -> None:
+        discard = getattr(self.pipeline, "discard", None)
+        if discard is not None:
+            discard(document_id)
 
     def _record_failure(self, claimed: ClaimedJob, message: str) -> None:
         now = self.clock()

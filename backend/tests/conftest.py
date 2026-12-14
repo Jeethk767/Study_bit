@@ -18,7 +18,10 @@ from sqlalchemy import Engine, text
 from app.core.config import Settings
 from app.db.session import create_db_engine, create_session_factory
 from app.main import create_app
-from app.services.ingestion.pipeline import PlaceholderIngestionPipeline
+from app.services.ingestion.chunker import TokenChunker
+from app.services.ingestion.embedder import HashingEmbedder
+from app.services.ingestion.parser import PyMuPdfParser
+from app.services.ingestion.pipeline import DocumentIngestionPipeline
 from app.storage import LocalFileStorage
 from app.worker.runner import IngestionWorker
 from tests.helpers import user_headers
@@ -37,22 +40,38 @@ def alembic_config(url: str) -> Config:
     return cfg
 
 
-class RecordingVectorStore:
-    """Stands in for Chroma: records deletions and can be told to fail."""
+class InMemoryVectorStore:
+    """Stands in for ChromaDB in fast tests: keeps vectors in a dict and can be told to fail."""
 
     def __init__(self) -> None:
+        self.vectors: dict[uuid.UUID, tuple[uuid.UUID, uuid.UUID, list[float]]] = {}
         self.deleted: list[uuid.UUID] = []
         self.fail = False
 
-    def delete_document(self, document_id: uuid.UUID) -> None:
-        from app.vectorstore import VectorStoreError
-
+    def _check(self) -> None:
         if self.fail:
+            from app.vectorstore import VectorStoreError
+
             raise VectorStoreError("chroma unreachable")
+
+    def upsert(self, records) -> None:
+        self._check()
+        for r in records:
+            self.vectors[r.chunk_id] = (r.document_id, r.owner_id, r.embedding)
+
+    def delete_document(self, document_id: uuid.UUID) -> None:
+        self._check()
         self.deleted.append(document_id)
+        self.vectors = {k: v for k, v in self.vectors.items() if v[0] != document_id}
+
+    def count_document(self, document_id: uuid.UUID) -> int:
+        return sum(1 for v in self.vectors.values() if v[0] == document_id)
+
+    def ids_for(self, document_id: uuid.UUID) -> set[uuid.UUID]:
+        return {k for k, v in self.vectors.items() if v[0] == document_id}
 
     def check_ready(self) -> None:
-        return None
+        self._check()
 
 
 @pytest.fixture(scope="session")
@@ -68,6 +87,10 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
         max_pdf_pages=50,
         ingestion_max_attempts=2,
         ingestion_retry_base_seconds=0,
+        vector_store_backend="none",
+        embedding_provider="hashing",
+        chunk_size_tokens=120,
+        chunk_overlap_tokens=20,
     )
 
 
@@ -89,8 +112,8 @@ def clean_tables(engine: Engine) -> None:
 
 
 @pytest.fixture
-def vector_store() -> RecordingVectorStore:
-    return RecordingVectorStore()
+def vector_store() -> InMemoryVectorStore:
+    return InMemoryVectorStore()
 
 
 @pytest.fixture
@@ -101,7 +124,7 @@ def storage(tmp_path: Path) -> LocalFileStorage:
 
 @pytest.fixture
 def client(
-    settings: Settings, engine: Engine, storage: LocalFileStorage, vector_store: RecordingVectorStore
+    settings: Settings, engine: Engine, storage: LocalFileStorage, vector_store: InMemoryVectorStore
 ) -> Iterator[TestClient]:
     app = create_app(settings, storage=storage, vector_store=vector_store)
     with TestClient(app) as c:
@@ -113,9 +136,22 @@ def session_factory(engine: Engine):
     return create_session_factory(engine)
 
 
+def make_pipeline(settings: Settings, vector_store) -> DocumentIngestionPipeline:
+    embedder = HashingEmbedder()
+    chunker = TokenChunker(
+        embedder.count_tokens, chunk_size=settings.chunk_size_tokens, overlap=settings.chunk_overlap_tokens
+    )
+    return DocumentIngestionPipeline(PyMuPdfParser(), chunker, embedder, vector_store)
+
+
 @pytest.fixture
-def worker(session_factory, storage: LocalFileStorage, settings: Settings) -> IngestionWorker:
-    return IngestionWorker(session_factory, storage, PlaceholderIngestionPipeline(), settings)
+def pipeline(settings: Settings, vector_store: InMemoryVectorStore) -> DocumentIngestionPipeline:
+    return make_pipeline(settings, vector_store)
+
+
+@pytest.fixture
+def worker(session_factory, storage: LocalFileStorage, settings: Settings, pipeline) -> IngestionWorker:
+    return IngestionWorker(session_factory, storage, pipeline, settings)
 
 
 @pytest.fixture

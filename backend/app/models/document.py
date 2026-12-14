@@ -43,6 +43,9 @@ class Document(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         CheckConstraint("size_bytes > 0", name="size_positive"),
         CheckConstraint("page_count IS NULL OR page_count > 0", name="page_count_positive"),
         CheckConstraint("char_length(sha256) = 64", name="sha256_length"),
+        CheckConstraint(
+            "pages_without_text IS NULL OR pages_without_text >= 0", name="pages_without_text_non_negative"
+        ),
         Index("ix_documents_owner_id_created_at", "owner_id", "created_at"),
     )
 
@@ -63,6 +66,12 @@ class Document(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     error_message: Mapped[str | None] = mapped_column(Text)
     processing_started_at: Mapped[datetime | None]
     processed_at: Mapped[datetime | None]
+    # Which model and chunking rules produced this document's chunks and vectors. Changing
+    # either means re-processing, and these columns show which documents are affected.
+    embedding_model: Mapped[str | None] = mapped_column(String(200))
+    chunking_version: Mapped[str | None] = mapped_column(String(50))
+    # Pages with no extractable text (e.g. scanned images), so the owner can be told.
+    pages_without_text: Mapped[int | None]
 
     owner: Mapped["User"] = relationship(back_populates="documents")
     chunks: Mapped[list["Chunk"]] = relationship(

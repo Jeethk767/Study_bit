@@ -46,8 +46,19 @@ class Settings(BaseSettings):
     max_pdf_pages: int = Field(2000, ge=1)
 
     # --- Vector store ---------------------------------------------------------
-    # "none" until the retrieval phase adds the Chroma adapter.
-    vector_store_backend: Literal["none"] = "none"
+    vector_store_backend: Literal["chroma", "none"] = "chroma"
+    chroma_host: str = "localhost"
+    chroma_port: int = 8001  # 8001 locally so it doesn't clash with the API on 8000
+    chroma_collection_prefix: str = "studypal"
+
+    # --- Embeddings and chunking ---------------------------------------------
+    # "hashing" is for tests/offline development only: no model download, no real meaning.
+    embedding_provider: Literal["sentence-transformers", "hashing"] = "sentence-transformers"
+    embedding_model: str = "sentence-transformers/all-mpnet-base-v2"
+    embedding_device: str = "cpu"
+    embedding_batch_size: int = Field(32, ge=1, le=512)
+    chunk_size_tokens: int = Field(300, ge=32, le=8192)
+    chunk_overlap_tokens: int = Field(50, ge=0)
 
     # --- Ingestion worker -----------------------------------------------------
     worker_poll_interval_seconds: float = Field(2.0, gt=0)
@@ -72,6 +83,11 @@ class Settings(BaseSettings):
                 'python -c "import secrets; print(secrets.token_urlsafe(48))"'
             )
         return value
+
+    @property
+    def embedding_model_label(self) -> str:
+        """The name recorded with each document and used to pick the Chroma collection."""
+        return "hashing-256" if self.embedding_provider == "hashing" else self.embedding_model
 
     @property
     def max_upload_size_bytes(self) -> int:

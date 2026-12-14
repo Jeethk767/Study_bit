@@ -2,10 +2,10 @@
 
 A multi-user study assistant: upload PDFs, then ask questions about them in a conversation.
 
-This branch (`platform-v2`) is rebuilding the original Streamlit prototype (kept unchanged in
-[`legacy/`](legacy/)) as a proper platform. **Current phase: backend and database.** The API
-handles accounts, PDF uploads, background processing, conversations and chat history.
-Document search and Groq answers come next; until then, chat replies with a placeholder.
+This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](legacy/)) as a
+proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
+and real document processing: each PDF is split into page-numbered passages and embedded into
+ChromaDB (phase 2). Search and Groq answers come next; until then, chat replies with a placeholder.
 
 | Layer | Technology |
 |---|---|
@@ -13,7 +13,9 @@ Document search and Groq answers come next; until then, chat replies with a plac
 | Database | PostgreSQL 16, SQLAlchemy 2.x, Alembic |
 | Auth | Argon2id password hashing, JWT bearer tokens |
 | Background work | Ingestion worker on a PostgreSQL job queue |
-| Vector store | ChromaDB (next phase) |
+| PDF parsing | PyMuPDF |
+| Embeddings | Hugging Face `sentence-transformers/all-mpnet-base-v2` (PyTorch) |
+| Vector store | ChromaDB |
 | Frontend | Streamlit (later phase) |
 
 ## Project layout
@@ -27,9 +29,10 @@ backend/
     models/            SQLAlchemy models: users, documents, chunks, ingestion jobs, conversations, messages
     schemas/           Pydantic request/response models
     repositories/      database queries; every user-owned lookup filters by owner
-    services/          business logic: auth, documents, conversations, chat, answer + ingestion seams
+    services/          business logic: auth, documents, conversations, chat
+      ingestion/       parser (PDF → pages), chunker (pages → passages), embedder, pipeline
     storage/           file storage interface + local-disk implementation
-    vectorstore/       vector store interface (Chroma adapter arrives with retrieval)
+    vectorstore/       vector store interface + ChromaDB adapter
     api/               dependencies and routes
     worker/            ingestion worker (python -m app.worker)
   alembic/             migrations
@@ -37,7 +40,8 @@ backend/
   scripts/smoke_test.py   end-to-end check against a running server
 data/                  sample PDFs (used for testing)
 legacy/                the original prototype, untouched
-docker-compose.yml     postgres + migrate + api + worker
+docker/chroma/         ChromaDB server image (same version as the backend's client)
+docker-compose.yml     postgres + chroma + migrate + api + worker
 ```
 
 ## Running locally
@@ -51,10 +55,11 @@ cp .env.example .env
 python -c "import secrets; print(secrets.token_urlsafe(48))"   # paste into JWT_SECRET_KEY
 ```
 
-**2. Create the database.** Either start just Postgres from the compose file:
+**2. Start the database and the vector store.** With Docker Desktop running:
 
 ```bash
-docker compose up -d postgres
+docker compose up -d postgres chroma
+docker compose ps          # wait until both say "healthy"
 ```
 
 or create it in an existing PostgreSQL install (match the values in your `.env`):
@@ -73,15 +78,24 @@ pip install -r requirements-dev.txt
 alembic upgrade head
 ```
 
-**4. Run the API and the worker** (two terminals, both in `backend/`):
+**4. Run the API and the worker** in two terminals. In *each* terminal, first go to `backend/`
+and activate the virtual environment (`source .venv/bin/activate`, or `.venv\Scripts\activate`
+on Windows); a new terminal tab doesn't inherit it.
 
 ```bash
-uvicorn app.main:create_app --factory --reload --port 8000
-python -m app.worker
+uvicorn app.main:create_app --factory --port 8000          # terminal 1
+python -m app.worker                                        # terminal 2
 ```
 
-Open http://localhost:8000/api/docs. Register, then click **Authorize** and log in with
-your email as the username to try every endpoint from the browser.
+Add `--reload --reload-dir app` to the uvicorn command if you're editing code; `--reload-dir`
+stops it restarting whenever files inside `.venv` change.
+
+The worker's **first start downloads the embedding model** (about 420 MB) from Hugging Face
+into your cache; later starts are instant. On an Apple Silicon Mac, `EMBEDDING_DEVICE=mps`
+in `.env` uses the GPU.
+
+Open http://localhost:8000 (it redirects to the API docs). Register, then click **Authorize**
+and log in with your email as the username to try every endpoint from the browser.
 
 ### Everything in Docker
 
@@ -90,8 +104,8 @@ cp .env.example .env    # fill in POSTGRES_PASSWORD, DATABASE_URL and JWT_SECRET
 docker compose up --build
 ```
 
-Compose starts Postgres, runs the migrations once, then starts the API and the worker.
-They share one uploads volume.
+Compose starts Postgres and ChromaDB, runs the migrations once, then starts the API and the
+worker. They share one uploads volume; the embedding model is cached in a `models` volume.
 
 ## Migrations
 
@@ -126,6 +140,11 @@ The tests cover:
 - cross-user isolation
 - migrations: upgrade, downgrade and no drift between models and migrations
 
+Tests use a small stand-in embedder (`HashingEmbedder`), so they need no model download.
+The ChromaDB integration tests run when a Chroma server is reachable (otherwise they're
+skipped): start it with `docker compose up -d chroma`, then run `pytest` as above
+(`CHROMA_TEST_PORT` overrides the default port 8001).
+
 With the API and worker running, the end-to-end check exercises every endpoint over HTTP:
 
 ```bash
@@ -144,7 +163,8 @@ All routes are under `/api`. Every one except register, login and health needs
 | GET | `/auth/me` | The current user |
 | POST | `/documents/upload` | Upload a PDF (multipart `file`, optional `title`). Returns **202** with status `pending` |
 | GET | `/documents` | Your documents, newest first (`?status=`, `limit`, `offset`) |
-| GET | `/documents/{id}` | One document; poll this for `status` |
+| GET | `/documents/{id}` | One document; poll this for `status`. Includes `chunk_count` once processed |
+| GET | `/documents/{id}/chunks` | The passages it was split into, with page numbers (`limit`, `offset`) |
 | DELETE | `/documents/{id}` | Delete the document, its file, chunks and vectors |
 | GET | `/conversations` | Your conversations, most recently active first |
 | POST | `/conversations` | Start one (optional `title`, `document_ids`) |
@@ -170,30 +190,42 @@ PostgreSQL is the system of record: users, documents, processing state, conversa
 messages, and the **text of every chunk with its page numbers**. That text is what keyword
 (BM25) search and citations will read.
 
-ChromaDB will hold only each chunk's **embedding**, stored under the same UUID as the
-Postgres chunk, plus the IDs needed for filtering (`user_id`, `document_id`). It stores no
-text. The two stores share keys rather than content, so nothing is duplicated without a
-reason, and the vector index can always be rebuilt from Postgres.
+ChromaDB holds only each chunk's **embedding**, stored under the same UUID as the Postgres
+chunk, plus the IDs needed for filtering (`owner_id`, `document_id`). It stores no text. The
+two stores share keys rather than content, so nothing is duplicated without a reason, and
+the vector index can always be rebuilt from Postgres. There is one Chroma collection per
+embedding model, so changing models never mixes incompatible vectors.
 
 Deleting a document removes its vectors first, then its database rows, then its file. A
 failure at any step leaves nothing that points at missing data.
 
 ## Processing pipeline
 
-An upload creates the document row and an ingestion job in the same transaction. The worker:
-1. claims jobs with `SELECT … FOR UPDATE SKIP LOCKED`, so several workers can run safely;
-2. sets the document to `processing` and runs the pipeline;
-3. records `completed`, or retries with exponential backoff before marking it `failed`.
+An upload creates the document row and an ingestion job in the same transaction. The worker
+claims jobs with `SELECT … FOR UPDATE SKIP LOCKED` (so several workers can run safely), sets
+the document to `processing`, and runs the pipeline:
 
-Jobs abandoned by a crashed worker are picked up again after `INGESTION_JOB_TIMEOUT_SECONDS`.
+1. **Parse** (PyMuPDF): text page by page. Running headers, footers and page numbers that
+   repeat at the top or bottom of many pages are removed; sentences that layout split across
+   blocks or pages are re-joined. A PDF with no text layer (scanned) fails with a clear message.
+2. **Chunk**: passages of up to `CHUNK_SIZE_TOKENS` (300) tokens, measured with the embedding
+   model's own tokenizer so nothing is cut off when embedded, overlapping by
+   `CHUNK_OVERLAP_TOKENS` (50). Each chunk records the pages it spans.
+3. **Embed** with `all-mpnet-base-v2` and write the vectors to ChromaDB.
+4. **Save** the chunks to Postgres and mark the document `completed`, recording the model and
+   chunking settings used, and how many pages had no text.
 
-In this phase the pipeline only re-verifies the stored PDF. The retrieval phase replaces it
-with parse → chunk → embed, without changing the API or the worker.
+Failures are retried with exponential backoff before the document is marked `failed`;
+jobs abandoned by a crashed worker are picked up again after `INGESTION_JOB_TIMEOUT_SECONDS`.
+Re-processing a document replaces its chunks and vectors rather than adding duplicates.
+
+PyMuPDF is AGPL-licensed: fine for personal and open-source use. For a closed commercial
+product, swap the parser for another `PdfParser` implementation (e.g. pypdf).
 
 ## Roadmap
 
-1. ~~Backend, database, auth, uploads, conversations~~ (this branch)
-2. Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB
+1. ~~Backend, database, auth, uploads, conversations~~
+2. ~~Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB~~
 3. Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking
 4. Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin
 5. Evaluation: Recall@K, MRR, faithfulness
