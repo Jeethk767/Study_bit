@@ -1,4 +1,4 @@
-# Local development stack. Copy .env.example to .env and fill it in first.
+# Local development stack: postgres, chroma, migrations, api, worker. Copy .env.example to .env and fill it in first.
 #   docker compose up --build
 # API docs: http://localhost:8000/api/docs
 
@@ -19,6 +19,18 @@ services:
       timeout: 5s
       retries: 10
 
+  chroma:
+    build: ./docker/chroma
+    ports:
+      - "${CHROMA_PORT:-8001}:8000"   # 8001 on your machine, so it doesn't clash with the API on 8000
+    volumes:
+      - chroma-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v2/heartbeat')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   migrate:
     build: ./backend
     command: ["alembic", "upgrade", "head"]
@@ -27,6 +39,8 @@ services:
       # Inside the compose network the database host is "postgres", not localhost.
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       STORAGE_DIR: /data/uploads
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -42,6 +56,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+      chroma:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/ready')"]
       interval: 10s
@@ -55,11 +71,16 @@ services:
     environment: *backend-env
     volumes:
       - uploads:/data/uploads  # shared with the API: the worker reads what the API stored
+      - models:/models         # the embedding model, downloaded once on first start
     depends_on:
       migrate:
         condition: service_completed_successfully
+      chroma:
+        condition: service_healthy
     stop_grace_period: 30s  # lets the current job finish
 
 volumes:
   pgdata:
   uploads:
+  chroma-data:
+  models:
