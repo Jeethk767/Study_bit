@@ -1,7 +1,7 @@
 from sqlalchemy import func, select
 
 from app.models import Document, DocumentStatus, IngestionJob, JobStatus
-from app.services.ingestion.pipeline import IngestionError
+from app.services.ingestion.errors import IngestionError
 from app.worker.runner import IngestionWorker
 from tests.helpers import make_pdf, upload
 
@@ -139,13 +139,16 @@ def test_worker_moves_document_to_completed(client, alice, worker, session_facto
     doc = client.get(f"/api/documents/{doc_id}", headers=alice).json()
     assert doc["status"] == "completed"
     assert doc["processed_at"] is not None
+    assert doc["chunk_count"] > 0
+    assert doc["embedding_model"] == "hashing-256"
+    assert doc["pages_without_text"] == 0
     with session_factory() as s:
         job = s.scalar(select(IngestionJob).where(IngestionJob.document_id == doc_id))
     assert job.status == JobStatus.SUCCEEDED and job.attempts == 1
 
 
 class FailingPipeline:
-    def run(self, document_id, file_path):
+    def run(self, job):
         raise IngestionError("Text extraction failed")
 
 
@@ -166,7 +169,7 @@ def test_worker_retries_then_marks_failed(client, alice, session_factory, storag
 
 
 class CrashingPipeline:
-    def run(self, document_id, file_path):
+    def run(self, job):
         raise RuntimeError("secret internal detail")
 
 
@@ -224,8 +227,8 @@ def test_delete_keeps_everything_if_vector_store_is_down(client, alice, session_
 
 def test_worker_discards_results_if_document_deleted_mid_processing(client, alice, session_factory, storage, settings):
     class DeletingPipeline:
-        def run(self, document_id, file_path):
-            client.delete(f"/api/documents/{document_id}", headers=alice)
+        def run(self, job):
+            client.delete(f"/api/documents/{job.document_id}", headers=alice)
             from app.services.ingestion.pipeline import IngestionResult
 
             return IngestionResult(page_count=1)
