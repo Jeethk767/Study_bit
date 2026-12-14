@@ -1,0 +1,83 @@
+"""Application configuration, read from environment variables (and an optional .env file).
+
+Nothing secret has a default: DATABASE_URL and JWT_SECRET_KEY must be provided.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+REPO_ROOT = BACKEND_DIR.parent
+
+_PLACEHOLDER_SECRETS = {"change-me", "changeme", "secret", "your-secret-key"}
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        # One .env at the repository root serves both `docker compose` and local runs.
+        env_file=REPO_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "StudyPal API"
+    environment: Literal["development", "test", "production"] = "development"
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+
+    # --- Database -------------------------------------------------------------
+    database_url: SecretStr = Field(
+        ..., description="SQLAlchemy URL, e.g. postgresql+psycopg://user:pass@localhost:5432/studypal"
+    )
+    database_echo: bool = False
+    database_pool_size: int = Field(5, ge=1, le=50)
+
+    # --- Auth -----------------------------------------------------------------
+    jwt_secret_key: SecretStr
+    jwt_algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"
+    access_token_expire_minutes: int = Field(60, ge=1, le=60 * 24 * 7)
+
+    # --- Uploads --------------------------------------------------------------
+    storage_dir: Path = BACKEND_DIR / "var" / "uploads"
+    max_upload_size_mb: int = Field(25, ge=1, le=500)
+    max_pdf_pages: int = Field(2000, ge=1)
+
+    # --- Vector store ---------------------------------------------------------
+    # "none" until the retrieval phase adds the Chroma adapter.
+    vector_store_backend: Literal["none"] = "none"
+
+    # --- Ingestion worker -----------------------------------------------------
+    worker_poll_interval_seconds: float = Field(2.0, gt=0)
+    ingestion_max_attempts: int = Field(3, ge=1, le=10)
+    ingestion_retry_base_seconds: int = Field(30, ge=0)
+    ingestion_job_timeout_seconds: int = Field(900, ge=30)
+
+    @field_validator("database_url")
+    @classmethod
+    def _require_postgres(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().startswith("postgresql"):
+            raise ValueError("DATABASE_URL must be a PostgreSQL URL (postgresql+psycopg://...)")
+        return value
+
+    @field_validator("jwt_secret_key")
+    @classmethod
+    def _strong_secret(cls, value: SecretStr) -> SecretStr:
+        secret = value.get_secret_value()
+        if secret.lower() in _PLACEHOLDER_SECRETS or len(secret) < 32:
+            raise ValueError(
+                "JWT_SECRET_KEY must be at least 32 characters; generate one with "
+                'python -c "import secrets; print(secrets.token_urlsafe(48))"'
+            )
+        return value
+
+    @property
+    def max_upload_size_bytes(self) -> int:
+        return self.max_upload_size_mb * 1024 * 1024
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]  # values come from the environment
