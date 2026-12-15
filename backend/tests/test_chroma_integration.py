@@ -87,3 +87,43 @@ def test_full_flow_upload_process_delete(settings, engine, storage, session_fact
 
         assert client.delete(f"/api/documents/{doc_id}", headers=headers).status_code == 204
         assert chroma.count_document(uuid.UUID(doc_id)) == 0
+
+
+def test_query_is_filtered_by_owner_and_documents(chroma):
+    owner, other_owner = uuid.uuid4(), uuid.uuid4()
+    doc_a, doc_b, doc_c = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    a1, b1, c1 = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    chroma.upsert(
+        [
+            VectorRecord(a1, doc_a, owner, [1.0, 0.0, 0.0]),
+            VectorRecord(b1, doc_b, owner, [0.9, 0.1, 0.0]),
+            VectorRecord(c1, doc_c, other_owner, [1.0, 0.0, 0.0]),  # identical vector, someone else's
+        ]
+    )
+    hits = chroma.query([1.0, 0.0, 0.0], owner_id=owner, document_ids=[doc_a, doc_b, doc_c], limit=10)
+    assert [h.chunk_id for h in hits] == [a1, b1]  # never the other owner's, even if its ID is passed
+    assert hits[0].similarity == pytest.approx(1.0, abs=1e-6)
+
+    only_b = chroma.query([1.0, 0.0, 0.0], owner_id=owner, document_ids=[doc_b], limit=10, include_embeddings=True)
+    assert [h.chunk_id for h in only_b] == [b1] and len(only_b[0].embedding) == 3
+    assert chroma.query([1.0, 0.0, 0.0], owner_id=owner, document_ids=[], limit=10) == []
+
+
+def test_search_endpoint_with_real_chroma(settings, engine, storage, session_factory, chroma):
+    from tests.helpers import make_topic_pdf
+
+    app = create_app(settings, storage=storage, vector_store=chroma)
+    with TestClient(app) as client:
+        headers = user_headers(client, "search-chroma@example.com")
+        upload(client, headers, make_topic_pdf())
+        IngestionWorker(session_factory, storage, make_pipeline(settings, chroma), settings).process_next_job()
+        for strategy in ("dense", "dense_mmr", "hybrid_rerank"):
+            body = client.post(
+                "/api/search", headers=headers, json={"query": "Calvin cycle carbon dioxide", "strategy": strategy}
+            ).json()
+            assert body["results"], strategy
+            assert "Calvin cycle" in body["results"][0]["text"]
+            assert body["results"][0]["dense_rank"] is not None
+
+        intruder = user_headers(client, "intruder@example.com")
+        assert client.post("/api/search", headers=intruder, json={"query": "Calvin cycle"}).json()["results"] == []

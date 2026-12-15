@@ -67,6 +67,19 @@ class InMemoryVectorStore:
     def count_document(self, document_id: uuid.UUID) -> int:
         return sum(1 for v in self.vectors.values() if v[0] == document_id)
 
+    def query(self, embedding, *, owner_id, document_ids, limit, include_embeddings=False):
+        from app.vectorstore import VectorHit
+
+        self._check()
+        allowed = set(document_ids)
+        scored = [
+            (cid, sum(a * b for a, b in zip(embedding, emb, strict=True)), emb)
+            for cid, (doc, owner, emb) in self.vectors.items()
+            if owner == owner_id and doc in allowed
+        ]
+        scored.sort(key=lambda x: x[1], reverse=True)
+        return [VectorHit(cid, sim, emb if include_embeddings else None) for cid, sim, emb in scored[:limit]]
+
     def ids_for(self, document_id: uuid.UUID) -> set[uuid.UUID]:
         return {k for k, v in self.vectors.items() if v[0] == document_id}
 
@@ -91,6 +104,7 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
         embedding_provider="hashing",
         chunk_size_tokens=120,
         chunk_overlap_tokens=20,
+        reranker_provider="term-overlap",
     )
 
 
