@@ -196,7 +196,11 @@ class Retriever:
             else:
                 candidates = [cid for cid, _ in fused[: cfg.rerank_candidates]]
                 with timed("rerank"):
-                    scores = self.reranker.score(query, [rows[cid].chunk.text for cid in candidates])  # type: ignore[union-attr]
+                    try:
+                        scores = self.reranker.score(query, [rows[cid].chunk.text for cid in candidates])  # type: ignore[union-attr]
+                    except Exception:
+                        logger.exception("Reranker %s failed", getattr(self.reranker, "model_name", "?"))
+                        scores = [math.nan] * len(candidates)
                 if all(math.isfinite(s) for s in scores):
                     order = sorted(zip(candidates, scores, strict=True), key=lambda x: x[1], reverse=True)
                     chunks = [
@@ -206,7 +210,7 @@ class Retriever:
                     # A broken reranker must not make every passage look irrelevant: fall back to
                     # the fused order, and report the strategy that actually ran.
                     logger.warning(
-                        "Reranker %s returned invalid scores (NaN/inf); using hybrid order instead",
+                        "Reranker %s gave no usable scores (failed, or NaN/inf); using hybrid order instead",
                         getattr(self.reranker, "model_name", "?"),
                     )
                     strategy = Strategy.HYBRID

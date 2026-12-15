@@ -69,6 +69,8 @@ class Settings(BaseSettings):
     # "term-overlap" is for tests/offline development only; "none" disables reranking.
     reranker_provider: Literal["cross-encoder", "term-overlap", "none"] = "cross-encoder"
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # "onnx" runs the reranker with ONNX Runtime instead of PyTorch (same model, same scores).
+    reranker_backend: Literal["torch", "onnx"] = "torch"
     bm25_cache_documents: int = Field(256, ge=1)
 
     # --- Answers (Groq) ----------------------------------------------------------

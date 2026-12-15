@@ -233,3 +233,19 @@ def test_broken_reranker_falls_back_to_hybrid_order(settings, engine, storage, v
         assert body["strategy"] == "hybrid"  # honest about what actually ran
         assert body["results"] and "Calvin cycle" in body["results"][0]["text"]
         assert all(r["rerank_score"] is None for r in body["results"])
+
+
+def test_reranker_exception_falls_back_instead_of_500(settings, engine, storage, vector_store, worker):
+    class Exploding:
+        model_name = "exploding"
+
+        def score(self, query, passages):
+            raise FileNotFoundError("onnx/model.onnx not found")
+
+    app = create_app(settings, storage=storage, vector_store=vector_store, reranker=Exploding())
+    with TestClient(app) as c:
+        headers = user_headers(c, "explode@example.com")
+        upload(c, headers, make_topic_pdf())
+        worker.process_next_job()
+        resp = c.post("/api/search", headers=headers, json={"query": "Calvin cycle"})
+        assert resp.status_code == 200 and resp.json()["strategy"] == "hybrid"

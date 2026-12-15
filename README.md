@@ -245,6 +245,12 @@ product, swap the parser for another `PdfParser` implementation (e.g. pypdf).
 | `hybrid` | Dense and BM25 combined with Reciprocal Rank Fusion, `1 / (60 + rank)` summed over both lists |
 | `hybrid_rerank` | Hybrid, then the top 20 re-ordered by a cross-encoder that reads the query and passage together |
 
+If the reranker misbehaves on your machine, run `python scripts/check_models.py` from `backend/`:
+it tests the embedder and the reranker in several configurations and reports which give valid
+scores. On macOS 14 with PyTorch 2.15 the PyTorch reranker returned NaN and crashed, while the
+same model on ONNX Runtime works: set `RERANKER_BACKEND=onnx`. If the reranker ever fails,
+search falls back to the `hybrid` order (and reports `strategy: hybrid`) rather than erroring.
+
 Every result shows its position at each stage (`dense_rank`, `bm25_rank`, `fused_rank`,
 `rerank_score`) and the response includes per-stage timings, so you can see what each step
 contributed. Searches only ever cover the caller's own processed documents: the owner filter
