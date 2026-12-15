@@ -85,7 +85,8 @@ class Settings(BaseSettings):
     llm_max_retries: int = Field(2, ge=0, le=10)
     answer_top_k: int = Field(5, ge=1, le=20)  # passages given to the model
     # Minimum cross-encoder score (0–1) of the best passage before the model is asked at all.
-    answer_min_relevance: float = Field(0.05, ge=0, le=1)
+    # 0.005 chosen by the evaluation (eval/README.md): 0.05 wrongly refused 12% of answerable questions.
+    answer_min_relevance: float = Field(0.005, ge=0, le=1)
     answer_history_messages: int = Field(6, ge=0, le=50)
 
     # --- YouTube suggestions (optional plugin) -------------------------------------

@@ -1,0 +1,5695 @@
+{
+  "dataset": "ncert_biology.jsonl",
+  "settings": {
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_backend": "onnx",
+    "chunk_size_tokens": 300,
+    "chunk_overlap_tokens": 50,
+    "answer_strategy": "hybrid_rerank",
+    "answer_top_k": 5,
+    "answer_min_relevance": 0.05,
+    "llm_model": null,
+    "judge_model": null
+  },
+  "retrieval": {
+    "dense": {
+      "questions": 58,
+      "hit@1": 0.7414,
+      "hit@3": 0.9483,
+      "hit@5": 0.9828,
+      "hit@10": 1.0,
+      "recall@1": 0.7069,
+      "recall@3": 0.9483,
+      "recall@5": 0.9828,
+      "recall@10": 1.0,
+      "mrr": 0.8464,
+      "avg_latency_ms": 57.0
+    },
+    "dense_mmr": {
+      "questions": 58,
+      "hit@1": 0.7414,
+      "hit@3": 0.8621,
+      "hit@5": 0.9655,
+      "hit@10": 1.0,
+      "recall@1": 0.7069,
+      "recall@3": 0.8276,
+      "recall@5": 0.9569,
+      "recall@10": 1.0,
+      "mrr": 0.8129,
+      "avg_latency_ms": 81.9
+    },
+    "bm25": {
+      "questions": 58,
+      "hit@1": 0.8793,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.8621,
+      "recall@3": 0.9914,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9368,
+      "avg_latency_ms": 2.9
+    },
+    "hybrid": {
+      "questions": 58,
+      "hit@1": 0.8966,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.8621,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9454,
+      "avg_latency_ms": 52.8
+    },
+    "hybrid_rerank": {
+      "questions": 58,
+      "hit@1": 0.8966,
+      "hit@3": 0.9828,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.8621,
+      "recall@3": 0.9741,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9411,
+      "avg_latency_ms": 873.5
+    }
+  },
+  "retrieval_details": {
+    "dense": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-21",
+        "question": "What is the standing crop of a trophic level?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-22",
+        "question": "Why are grazing food chains limited to only a few trophic levels?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-23",
+        "question": "What does the base of an ecological pyramid represent?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-24",
+        "question": "Why can an energy pyramid never be inverted?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-25",
+        "question": "Why is the pyramid of biomass in the sea usually inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-26",
+        "question": "What share of available sunlight do primary producers turn into NPP?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-27",
+        "question": "What are the limitations of ecological pyramids?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-01",
+        "question": "How old is the universe thought to be?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-02",
+        "question": "What does the Big Bang theory try to explain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-03",
+        "question": "What is the idea of panspermia?",
+        "first_relevant_rank": 7,
+        "rr": 0.14285714285714285,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-04",
+        "question": "What did Oparin and Haldane propose about how life began?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-05",
+        "question": "What did S.L. Miller do in 1953?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-06",
+        "question": "When might the first non-cellular forms of life have originated?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-07",
+        "question": "When did the first cellular life forms appear on earth?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-08",
+        "question": "What does the theory of special creation state?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-09",
+        "question": "What are fossils?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-10",
+        "question": "Who disproved Ernst Heckel's embryological evidence for evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-11",
+        "question": "Which mammals share a similar pattern of forelimb bones?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "evo-12",
+        "question": "Give an example of homologous structures in plants.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-13",
+        "question": "Why are butterfly wings and bird wings called analogous?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-14",
+        "question": "Give two more examples of analogous organs.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-15",
+        "question": "What do analogous structures result from?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "evo-16",
+        "question": "How did moth populations in England change with industrialisation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.6-7",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "evo-17",
+        "question": "How does heavy use of pesticides show natural selection at work?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "evo-18",
+        "question": "What did Darwin observe about finches on the Galapagos Islands?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-19",
+        "question": "Besides finches, give an example of adaptive radiation.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-20",
+        "question": "What did Lamarck think drove evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-21",
+        "question": "What are the two key concepts of Darwin's theory of evolution?",
+        "first_relevant_rank": 5,
+        "rr": 0.2,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-22",
+        "question": "Whose work on populations may have influenced Darwin?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-23",
+        "question": "What is meant by saltation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "evo-24",
+        "question": "What does the Hardy-Weinberg principle say?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "evo-25",
+        "question": "Which factors disturb Hardy-Weinberg equilibrium?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "evo-26",
+        "question": "What is the founder effect?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-27",
+        "question": "Why was the Coelacanth catch in South Africa surprising?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-28",
+        "question": "What were the earliest mammals like?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.14-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-29",
+        "question": "Which primates lived around 15 million years ago?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.16-17"
+        ]
+      },
+      {
+        "id": "evo-30",
+        "question": "What was the brain capacity of Homo habilis?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-31",
+        "question": "How large was the Neanderthal man's brain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.4-5"
+        ]
+      }
+    ],
+    "dense_mmr": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "6. Evolution.pdf p.12-14",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "6. Evolution.pdf p.11-12",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "6. Evolution.pdf p.6-7",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.2-2",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 5,
+        "rr": 0.2,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.5-6",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.12-14",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.14-15"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.2-2",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 8,
+        "rr": 0.125,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.7-7"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.4-5",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-21",
+        "question": "What is the standing crop of a trophic level?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "eco-22",
+        "question": "Why are grazing food chains limited to only a few trophic levels?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-23",
+        "question": "What does the base of an ecological pyramid represent?",
+        "first_relevant_rank": 8,
+        "rr": 0.125,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-24",
+        "question": "Why can an energy pyramid never be inverted?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-25",
+        "question": "Why is the pyramid of biomass in the sea usually inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-26",
+        "question": "What share of available sunlight do primary producers turn into NPP?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "6. Evolution.pdf p.2-2",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-27",
+        "question": "What are the limitations of ecological pyramids?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-01",
+        "question": "How old is the universe thought to be?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-02",
+        "question": "What does the Big Bang theory try to explain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "evo-03",
+        "question": "What is the idea of panspermia?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.9-10",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-04",
+        "question": "What did Oparin and Haldane propose about how life began?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.15-16",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-05",
+        "question": "What did S.L. Miller do in 1953?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.10-12"
+        ]
+      },
+      {
+        "id": "evo-06",
+        "question": "When might the first non-cellular forms of life have originated?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "12. Ecosystem.pdf p.6-7",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-07",
+        "question": "When did the first cellular life forms appear on earth?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "12. Ecosystem.pdf p.6-7",
+          "6. Evolution.pdf p.14-15"
+        ]
+      },
+      {
+        "id": "evo-08",
+        "question": "What does the theory of special creation state?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-09",
+        "question": "What are fossils?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "12. Ecosystem.pdf p.6-7",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-10",
+        "question": "Who disproved Ernst Heckel's embryological evidence for evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.10-12"
+        ]
+      },
+      {
+        "id": "evo-11",
+        "question": "Which mammals share a similar pattern of forelimb bones?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-12",
+        "question": "Give an example of homologous structures in plants.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-13",
+        "question": "Why are butterfly wings and bird wings called analogous?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.7-7",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-14",
+        "question": "Give two more examples of analogous organs.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "12. Ecosystem.pdf p.3-3",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-15",
+        "question": "What do analogous structures result from?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.2-3",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-16",
+        "question": "How did moth populations in England change with industrialisation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-7",
+          "12. Ecosystem.pdf p.11-11",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-17",
+        "question": "How does heavy use of pesticides show natural selection at work?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-18",
+        "question": "What did Darwin observe about finches on the Galapagos Islands?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.15-16",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-19",
+        "question": "Besides finches, give an example of adaptive radiation.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.14-15",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "evo-20",
+        "question": "What did Lamarck think drove evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-21",
+        "question": "What are the two key concepts of Darwin's theory of evolution?",
+        "first_relevant_rank": 5,
+        "rr": 0.2,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-22",
+        "question": "Whose work on populations may have influenced Darwin?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-23",
+        "question": "What is meant by saltation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-24",
+        "question": "What does the Hardy-Weinberg principle say?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.11-12",
+          "12. Ecosystem.pdf p.4-5",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-25",
+        "question": "Which factors disturb Hardy-Weinberg equilibrium?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "12. Ecosystem.pdf p.4-5",
+          "6. Evolution.pdf p.7-7"
+        ]
+      },
+      {
+        "id": "evo-26",
+        "question": "What is the founder effect?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-27",
+        "question": "Why was the Coelacanth catch in South Africa surprising?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.7-7"
+        ]
+      },
+      {
+        "id": "evo-28",
+        "question": "What were the earliest mammals like?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-29",
+        "question": "Which primates lived around 15 million years ago?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-30",
+        "question": "What was the brain capacity of Homo habilis?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-31",
+        "question": "How large was the Neanderthal man's brain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.10-10",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2",
+          "6. Evolution.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.9-9",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.10-10",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "6. Evolution.pdf p.12-14",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-21",
+        "question": "What is the standing crop of a trophic level?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-22",
+        "question": "Why are grazing food chains limited to only a few trophic levels?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-23",
+        "question": "What does the base of an ecological pyramid represent?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-24",
+        "question": "Why can an energy pyramid never be inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-25",
+        "question": "Why is the pyramid of biomass in the sea usually inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-26",
+        "question": "What share of available sunlight do primary producers turn into NPP?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-27",
+        "question": "What are the limitations of ecological pyramids?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "evo-01",
+        "question": "How old is the universe thought to be?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-02",
+        "question": "What does the Big Bang theory try to explain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-03",
+        "question": "What is the idea of panspermia?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.17-17",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-04",
+        "question": "What did Oparin and Haldane propose about how life began?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-05",
+        "question": "What did S.L. Miller do in 1953?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-06",
+        "question": "When might the first non-cellular forms of life have originated?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-07",
+        "question": "When did the first cellular life forms appear on earth?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.17-17",
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-08",
+        "question": "What does the theory of special creation state?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-09",
+        "question": "What are fossils?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-10",
+        "question": "Who disproved Ernst Heckel's embryological evidence for evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-11",
+        "question": "Which mammals share a similar pattern of forelimb bones?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-12",
+        "question": "Give an example of homologous structures in plants.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-13",
+        "question": "Why are butterfly wings and bird wings called analogous?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "evo-14",
+        "question": "Give two more examples of analogous organs.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.9-10",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "evo-15",
+        "question": "What do analogous structures result from?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-16",
+        "question": "How did moth populations in England change with industrialisation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-17",
+        "question": "How does heavy use of pesticides show natural selection at work?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-18",
+        "question": "What did Darwin observe about finches on the Galapagos Islands?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-19",
+        "question": "Besides finches, give an example of adaptive radiation.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "evo-20",
+        "question": "What did Lamarck think drove evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.9-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-21",
+        "question": "What are the two key concepts of Darwin's theory of evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-9",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-22",
+        "question": "Whose work on populations may have influenced Darwin?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-23",
+        "question": "What is meant by saltation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-24",
+        "question": "What does the Hardy-Weinberg principle say?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-25",
+        "question": "Which factors disturb Hardy-Weinberg equilibrium?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-26",
+        "question": "What is the founder effect?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-27",
+        "question": "Why was the Coelacanth catch in South Africa surprising?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-28",
+        "question": "What were the earliest mammals like?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.14-15",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "evo-29",
+        "question": "Which primates lived around 15 million years ago?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-30",
+        "question": "What was the brain capacity of Homo habilis?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-31",
+        "question": "How large was the Neanderthal man's brain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.5-6"
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-21",
+        "question": "What is the standing crop of a trophic level?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-22",
+        "question": "Why are grazing food chains limited to only a few trophic levels?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-23",
+        "question": "What does the base of an ecological pyramid represent?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-24",
+        "question": "Why can an energy pyramid never be inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-25",
+        "question": "Why is the pyramid of biomass in the sea usually inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-26",
+        "question": "What share of available sunlight do primary producers turn into NPP?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-27",
+        "question": "What are the limitations of ecological pyramids?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-01",
+        "question": "How old is the universe thought to be?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-02",
+        "question": "What does the Big Bang theory try to explain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-03",
+        "question": "What is the idea of panspermia?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-04",
+        "question": "What did Oparin and Haldane propose about how life began?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-05",
+        "question": "What did S.L. Miller do in 1953?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-06",
+        "question": "When might the first non-cellular forms of life have originated?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-07",
+        "question": "When did the first cellular life forms appear on earth?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "evo-08",
+        "question": "What does the theory of special creation state?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-09",
+        "question": "What are fossils?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.17-17",
+          "6. Evolution.pdf p.14-15"
+        ]
+      },
+      {
+        "id": "evo-10",
+        "question": "Who disproved Ernst Heckel's embryological evidence for evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-11",
+        "question": "Which mammals share a similar pattern of forelimb bones?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "evo-12",
+        "question": "Give an example of homologous structures in plants.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "evo-13",
+        "question": "Why are butterfly wings and bird wings called analogous?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-14",
+        "question": "Give two more examples of analogous organs.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "evo-15",
+        "question": "What do analogous structures result from?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-16",
+        "question": "How did moth populations in England change with industrialisation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-17",
+        "question": "How does heavy use of pesticides show natural selection at work?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.12-12",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-18",
+        "question": "What did Darwin observe about finches on the Galapagos Islands?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-19",
+        "question": "Besides finches, give an example of adaptive radiation.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-20",
+        "question": "What did Lamarck think drove evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "evo-21",
+        "question": "What are the two key concepts of Darwin's theory of evolution?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-22",
+        "question": "Whose work on populations may have influenced Darwin?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-23",
+        "question": "What is meant by saltation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.10-12",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-24",
+        "question": "What does the Hardy-Weinberg principle say?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "evo-25",
+        "question": "Which factors disturb Hardy-Weinberg equilibrium?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-26",
+        "question": "What is the founder effect?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-27",
+        "question": "Why was the Coelacanth catch in South Africa surprising?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-28",
+        "question": "What were the earliest mammals like?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.14-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-29",
+        "question": "Which primates lived around 15 million years ago?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.15-15"
+        ]
+      },
+      {
+        "id": "evo-30",
+        "question": "What was the brain capacity of Homo habilis?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-31",
+        "question": "How large was the Neanderthal man's brain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.17-17"
+        ]
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.4-5",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-21",
+        "question": "What is the standing crop of a trophic level?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-22",
+        "question": "Why are grazing food chains limited to only a few trophic levels?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-23",
+        "question": "What does the base of an ecological pyramid represent?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-24",
+        "question": "Why can an energy pyramid never be inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-25",
+        "question": "Why is the pyramid of biomass in the sea usually inverted?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-26",
+        "question": "What share of available sunlight do primary producers turn into NPP?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-27",
+        "question": "What are the limitations of ecological pyramids?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-01",
+        "question": "How old is the universe thought to be?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-02",
+        "question": "What does the Big Bang theory try to explain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "evo-03",
+        "question": "What is the idea of panspermia?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.1-1",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-04",
+        "question": "What did Oparin and Haldane propose about how life began?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-2",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-05",
+        "question": "What did S.L. Miller do in 1953?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.2-3",
+          "6. Evolution.pdf p.3-4",
+          "6. Evolution.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "evo-06",
+        "question": "When might the first non-cellular forms of life have originated?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-07",
+        "question": "When did the first cellular life forms appear on earth?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-14",
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "evo-08",
+        "question": "What does the theory of special creation state?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.3-3",
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-09",
+        "question": "What are fossils?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-10",
+        "question": "Who disproved Ernst Heckel's embryological evidence for evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.4-4",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-11",
+        "question": "Which mammals share a similar pattern of forelimb bones?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.8-9"
+        ]
+      },
+      {
+        "id": "evo-12",
+        "question": "Give an example of homologous structures in plants.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-13",
+        "question": "Why are butterfly wings and bird wings called analogous?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "evo-14",
+        "question": "Give two more examples of analogous organs.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-15",
+        "question": "What do analogous structures result from?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.5-6",
+          "6. Evolution.pdf p.4-5",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-16",
+        "question": "How did moth populations in England change with industrialisation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-7",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.12-12"
+        ]
+      },
+      {
+        "id": "evo-17",
+        "question": "How does heavy use of pesticides show natural selection at work?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "6. Evolution.pdf p.6-7",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-18",
+        "question": "What did Darwin observe about finches on the Galapagos Islands?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "evo-19",
+        "question": "Besides finches, give an example of adaptive radiation.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.8-9",
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.17-17"
+        ]
+      },
+      {
+        "id": "evo-20",
+        "question": "What did Lamarck think drove evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.9-9",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-21",
+        "question": "What are the two key concepts of Darwin's theory of evolution?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.9-9",
+          "6. Evolution.pdf p.7-8",
+          "6. Evolution.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "evo-22",
+        "question": "Whose work on populations may have influenced Darwin?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-10",
+          "6. Evolution.pdf p.9-10",
+          "6. Evolution.pdf p.10-12"
+        ]
+      },
+      {
+        "id": "evo-23",
+        "question": "What is meant by saltation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "evo-24",
+        "question": "What does the Hardy-Weinberg principle say?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.1-2",
+          "6. Evolution.pdf p.11-12"
+        ]
+      },
+      {
+        "id": "evo-25",
+        "question": "Which factors disturb Hardy-Weinberg equilibrium?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.11-12",
+          "6. Evolution.pdf p.10-12",
+          "6. Evolution.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "evo-26",
+        "question": "What is the founder effect?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.12-12",
+          "12. Ecosystem.pdf p.3-4",
+          "6. Evolution.pdf p.1-1"
+        ]
+      },
+      {
+        "id": "evo-27",
+        "question": "Why was the Coelacanth catch in South Africa surprising?",
+        "first_relevant_rank": 4,
+        "rr": 0.25,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.16-17"
+        ]
+      },
+      {
+        "id": "evo-28",
+        "question": "What were the earliest mammals like?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-15",
+          "6. Evolution.pdf p.14-15",
+          "6. Evolution.pdf p.15-16"
+        ]
+      },
+      {
+        "id": "evo-29",
+        "question": "Which primates lived around 15 million years ago?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.12-14"
+        ]
+      },
+      {
+        "id": "evo-30",
+        "question": "What was the brain capacity of Homo habilis?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.15-16",
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "evo-31",
+        "question": "How large was the Neanderthal man's brain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "6. Evolution.pdf p.16-17",
+          "6. Evolution.pdf p.15-16",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.001,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "false_refusal_rate": 0.034482758620689655,
+      "f1": 0.9090909090909091
+    },
+    {
+      "threshold": 0.005,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "false_refusal_rate": 0.034482758620689655,
+      "f1": 0.9090909090909091
+    },
+    {
+      "threshold": 0.01,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "false_refusal_rate": 0.034482758620689655,
+      "f1": 0.9090909090909091
+    },
+    {
+      "threshold": 0.02,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "false_refusal_rate": 0.034482758620689655,
+      "f1": 0.9090909090909091
+    },
+    {
+      "threshold": 0.05,
+      "precision": 0.5882352941176471,
+      "recall": 1.0,
+      "false_refusal_rate": 0.1206896551724138,
+      "f1": 0.7407407407407407
+    },
+    {
+      "threshold": 0.1,
+      "precision": 0.5882352941176471,
+      "recall": 1.0,
+      "false_refusal_rate": 0.1206896551724138,
+      "f1": 0.7407407407407407
+    },
+    {
+      "threshold": 0.2,
+      "precision": 0.5263157894736842,
+      "recall": 1.0,
+      "false_refusal_rate": 0.15517241379310345,
+      "f1": 0.6896551724137931
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.47619047619047616,
+      "recall": 1.0,
+      "false_refusal_rate": 0.1896551724137931,
+      "f1": 0.6451612903225806
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "false_refusal_rate": 0.25862068965517243,
+      "f1": 0.5714285714285715
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.35714285714285715,
+      "recall": 1.0,
+      "false_refusal_rate": 0.3103448275862069,
+      "f1": 0.5263157894736842
+    },
+    {
+      "threshold": 0.9,
+      "precision": 0.29411764705882354,
+      "recall": 1.0,
+      "false_refusal_rate": 0.41379310344827586,
+      "f1": 0.45454545454545453
+    }
+  ],
+  "recommended_threshold": {
+    "threshold": 0.001,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "false_refusal_rate": 0.034482758620689655,
+    "f1": 0.9090909090909091
+  },
+  "answers": null,
+  "answer_details": []
+}

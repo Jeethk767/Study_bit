@@ -5,8 +5,9 @@ A multi-user study assistant: upload PDFs, then ask questions about them in a co
 This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](legacy/)) as a
 proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
 real document processing: each PDF is split into page-numbered passages and embedded into
-ChromaDB (phase 2), hybrid search over them (phase 3), and cited answers from Groq that say so
-when the documents don't cover a question (phase 4).
+ChromaDB (phase 2), hybrid search over them (phase 3), cited answers from Groq that say so when
+the documents don't cover a question (phase 4), and an evaluation suite that measures all of it
+(phase 5).
 
 | Layer | Technology |
 |---|---|
@@ -38,6 +39,7 @@ backend/
       generation/      Groq chat model, prompts, citation checking
       answer_service.py  rewrite → search → relevance check → answer → validate citations
       video_service.py   optional YouTube suggestions
+    evaluation/        question set loader, metrics, LLM judge, runner (python -m app.evaluation)
     storage/           file storage interface + local-disk implementation
     vectorstore/       vector store interface + ChromaDB adapter
     api/               dependencies and routes
@@ -47,6 +49,7 @@ backend/
   scripts/smoke_test.py   end-to-end check against a running server
 data/                  sample PDFs (used for testing)
 legacy/                the original prototype, untouched
+eval/                  labelled question set, evaluation guide, saved reports
 docker/chroma/         ChromaDB server image (same version as the backend's client)
 docker-compose.yml     postgres + chroma + migrate + api + worker
 ```
@@ -286,11 +289,56 @@ official YouTube Data API with the answer's standalone question. The prototype's
 library is unmaintained, so it was dropped. Suggestions are fetched separately from the answer,
 so they can never slow it down, and stored per answer to save API quota.
 
+## Evaluation
+
+`python -m app.evaluation` (from `backend/`) scores StudyPal on a labelled set of 68 questions
+about the sample chapters (58 answerable, 10 not): Hit@K, Recall@K and MRR for every search
+strategy, the best relevance threshold, and answer faithfulness (LLM judge), citation accuracy
+and refusals. See [`eval/README.md`](eval/README.md).
+
+### Results (December 2026)
+
+Embeddings `all-mpnet-base-v2`, reranker `ms-marco-MiniLM-L-6-v2` (ONNX Runtime), 300-token
+chunks, answers by `openai/gpt-oss-120b`, judged by `qwen/qwen3.8-27b`.
+
+**Retrieval** (58 answerable questions):
+
+| Strategy | Hit@1 | Hit@3 | MRR |
+|---|---|---|---|
+| `dense` (embeddings only) | 74.1% | 94.8% | 0.846 |
+| `dense_mmr` (the original prototype) | 74.1% | 86.2% | 0.813 |
+| `bm25` (keywords only) | 87.9% | 100.0% | 0.937 |
+| `hybrid` (dense + BM25, RRF) | **89.7%** | **100.0%** | **0.945** |
+| `hybrid_rerank` (+ cross-encoder) | **89.7%** | 98.3% | 0.941 |
+
+Fusing keyword and embedding search puts the right page first for 89.7% of questions, against
+74.1% for embeddings alone (the prototype's approach ranks lowest overall). On this set the
+cross-encoder doesn't improve ranking further; its value is a calibrated relevance score.
+
+**Answers and refusals:**
+
+| Metric | Result |
+|---|---|
+| Faithfulness: claims supported by the cited passages | 89.0% (45 answers judged) |
+| Citation accuracy: citations pointing at a correct page | 93.0% |
+| Answers without any citation | 0 |
+| Unanswerable questions refused | 100% (10 of 10) |
+| Answerable questions wrongly refused | 4.3% |
+
+The relevance threshold was tuned from these runs: the initial guess (0.05) wrongly refused 12%
+of answerable questions; 0.005 refuses every unanswerable question while wrongly refusing 3.4%.
+
+**Caveats.** The set is small (68 questions, two chapters), so differences of a few points can
+be noise. Factual textbook questions share many terms with the text, which favours keyword
+search. Faithfulness is judged by an LLM, which can itself be wrong. 11 of the 68 answers hit the
+Groq free tier's daily request limit, so the answer metrics cover 57 questions (the retrieval
+metrics cover all 58 answerable ones). Full report: `eval/results/`.
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
 2. ~~Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB~~
 3. ~~Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking~~
 4. ~~Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin~~
-5. Evaluation: Recall@K, MRR, faithfulness
+5. ~~Evaluation: Recall@K, MRR, faithfulness~~
 6. Streamlit frontend
