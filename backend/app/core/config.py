@@ -71,6 +71,26 @@ class Settings(BaseSettings):
     reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     bm25_cache_documents: int = Field(256, ge=1)
 
+    # --- Answers (Groq) ----------------------------------------------------------
+    # "extractive" is a stand-in for tests/offline development only (no network, no real model).
+    llm_provider: Literal["groq", "extractive"] = "groq"
+    groq_api_key: SecretStr | None = None
+    llm_model: str = "openai/gpt-oss-120b"
+    llm_rewrite_model: str | None = None  # defaults to llm_model
+    llm_temperature: float = Field(0.0, ge=0, le=2)
+    llm_max_tokens: int = Field(1500, ge=64, le=32768)
+    llm_timeout_seconds: float = Field(60, gt=0)
+    llm_max_retries: int = Field(2, ge=0, le=10)
+    answer_top_k: int = Field(5, ge=1, le=20)  # passages given to the model
+    # Minimum cross-encoder score (0–1) of the best passage before the model is asked at all.
+    answer_min_relevance: float = Field(0.05, ge=0, le=1)
+    answer_history_messages: int = Field(6, ge=0, le=50)
+
+    # --- YouTube suggestions (optional plugin) -------------------------------------
+    youtube_enabled: bool = False
+    youtube_api_key: SecretStr | None = None
+    youtube_max_results: int = Field(3, ge=1, le=10)
+
     # --- Ingestion worker -----------------------------------------------------
     worker_poll_interval_seconds: float = Field(2.0, gt=0)
     ingestion_max_attempts: int = Field(3, ge=1, le=10)
