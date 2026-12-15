@@ -5,8 +5,9 @@ A multi-user study assistant: upload PDFs, then ask questions about them in a co
 This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](legacy/)) as a
 proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
 real document processing: each PDF is split into page-numbered passages and embedded into
-ChromaDB (phase 2), hybrid search over them (phase 3), and cited answers from Groq that say so
-when the documents don't cover a question (phase 4).
+ChromaDB (phase 2), hybrid search over them (phase 3), cited answers from Groq that say so when
+the documents don't cover a question (phase 4), and an evaluation suite that measures all of it
+(phase 5).
 
 | Layer | Technology |
 |---|---|
@@ -38,6 +39,7 @@ backend/
       generation/      Groq chat model, prompts, citation checking
       answer_service.py  rewrite → search → relevance check → answer → validate citations
       video_service.py   optional YouTube suggestions
+    evaluation/        question set loader, metrics, LLM judge, runner (python -m app.evaluation)
     storage/           file storage interface + local-disk implementation
     vectorstore/       vector store interface + ChromaDB adapter
     api/               dependencies and routes
@@ -47,6 +49,7 @@ backend/
   scripts/smoke_test.py   end-to-end check against a running server
 data/                  sample PDFs (used for testing)
 legacy/                the original prototype, untouched
+eval/                  labelled question set, evaluation guide, saved reports
 docker/chroma/         ChromaDB server image (same version as the backend's client)
 docker-compose.yml     postgres + chroma + migrate + api + worker
 ```
@@ -286,11 +289,18 @@ official YouTube Data API with the answer's standalone question. The prototype's
 library is unmaintained, so it was dropped. Suggestions are fetched separately from the answer,
 so they can never slow it down, and stored per answer to save API quota.
 
+## Evaluation
+
+`python -m app.evaluation` (from `backend/`) scores StudyPal on a labelled set of 68 questions
+about the sample chapters (58 answerable, 10 not): Hit@K, Recall@K and MRR for every search
+strategy, the best relevance threshold, and answer faithfulness (LLM judge), citation accuracy
+and refusals. See [`eval/README.md`](eval/README.md).
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
 2. ~~Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB~~
 3. ~~Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking~~
 4. ~~Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin~~
-5. Evaluation: Recall@K, MRR, faithfulness
+5. ~~Evaluation: Recall@K, MRR, faithfulness~~
 6. Streamlit frontend
