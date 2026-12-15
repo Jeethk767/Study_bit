@@ -10,6 +10,8 @@ Keeping every strategy selectable lets the evaluation phase measure what each st
 """
 
 import enum
+import logging
+import math
 import time
 import uuid
 from collections.abc import Callable, Iterator
@@ -25,6 +27,8 @@ from app.services.retrieval.bm25 import BM25Index
 from app.services.retrieval.ranking import maximal_marginal_relevance, reciprocal_rank_fusion
 from app.services.retrieval.reranker import Reranker
 from app.vectorstore import VectorStore
+
+logger = logging.getLogger(__name__)
 
 
 class Strategy(enum.StrEnum):
@@ -193,10 +197,20 @@ class Retriever:
                 candidates = [cid for cid, _ in fused[: cfg.rerank_candidates]]
                 with timed("rerank"):
                     scores = self.reranker.score(query, [rows[cid].chunk.text for cid in candidates])  # type: ignore[union-attr]
-                order = sorted(zip(candidates, scores, strict=True), key=lambda x: x[1], reverse=True)
-                chunks = [
-                    make(cid, s, fused_rank=fused_rank[cid], rerank_score=round(s, 4)) for cid, s in order[:top_k]
-                ]
+                if all(math.isfinite(s) for s in scores):
+                    order = sorted(zip(candidates, scores, strict=True), key=lambda x: x[1], reverse=True)
+                    chunks = [
+                        make(cid, s, fused_rank=fused_rank[cid], rerank_score=round(s, 4)) for cid, s in order[:top_k]
+                    ]
+                else:
+                    # A broken reranker must not make every passage look irrelevant: fall back to
+                    # the fused order, and report the strategy that actually ran.
+                    logger.warning(
+                        "Reranker %s returned invalid scores (NaN/inf); using hybrid order instead",
+                        getattr(self.reranker, "model_name", "?"),
+                    )
+                    strategy = Strategy.HYBRID
+                    chunks = [make(cid, s, fused_rank=fused_rank[cid]) for cid, s in fused[:top_k]]
 
         timings["total"] = round(sum(v for k, v in timings.items()), 1)
         return RetrievalResult(query, strategy, chunks, timings)

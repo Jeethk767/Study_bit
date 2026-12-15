@@ -311,3 +311,42 @@ def test_video_errors_and_access(make_client):
     assert client.get(f"/api/chat/messages/{msg}/videos", headers=headers).status_code == 503
     other = user_headers(client, "nosy@example.com")
     assert client.get(f"/api/chat/messages/{msg}/videos", headers=other).status_code == 404
+
+
+def test_broken_reranker_still_answers_and_saves(settings, engine, storage, vector_store, worker, session_factory):
+    class NaNReranker:
+        model_name = "broken"
+
+        def score(self, query, passages):
+            return [float("nan")] * len(passages)
+
+    app = create_app(
+        settings,
+        storage=storage,
+        vector_store=vector_store,
+        reranker=NaNReranker(),
+        chat_model=ScriptedModel(["The detritus food chain begins with dead organic matter [1]."]),
+    )
+    with TestClient(app) as client:
+        headers = user_headers(client, "nan-answer@example.com")
+        upload(client, headers, make_topic_pdf())
+        worker.process_next_job()
+        resp = ask(client, headers, "What does the detritus food chain begin with?")
+        assert resp.status_code == 200, resp.text  # previously: 500, NaN rejected by Postgres JSON
+        answer = resp.json()["assistant_message"]
+        assert answer["status"] == "answered" and answer["citations"]
+        with session_factory() as s:
+            trace = s.get(Message, uuid.UUID(answer["id"])).retrieval_trace
+        assert trace["strategy"] == "hybrid"
+
+
+def test_trace_never_contains_nan():
+    from app.services.answer_service import retrieval_trace
+    from app.services.retrieval.retriever import RetrievalResult, RetrievedChunk, Strategy
+
+    chunk = RetrievedChunk(uuid.uuid4(), uuid.uuid4(), "T", "x", 1, 1, float("nan"), rerank_score=float("inf"))
+    trace = retrieval_trace(RetrievalResult("q", Strategy.HYBRID_RERANK, [chunk], {"rerank": float("nan")}), top_k=1)
+    import json
+
+    json.dumps(trace, allow_nan=False)  # raises if any NaN/inf slipped through
+    assert trace["results"][0]["score"] is None and trace["timings_ms"]["rerank"] is None

@@ -14,6 +14,7 @@ ChatService depends only on the AnswerService protocol, so tests substitute a fa
 """
 
 import logging
+import math
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -79,22 +80,29 @@ class AnswerService(Protocol):
     def generate(self, request: AnswerRequest) -> AnswerResult: ...
 
 
+def _finite(value: float | None, digits: int = 6) -> float | None:
+    """JSON (and Postgres JSONB) can't hold NaN or infinity."""
+    if value is None or not math.isfinite(value):
+        return None
+    return round(value, digits)
+
+
 def retrieval_trace(result: RetrievalResult, *, top_k: int) -> dict:
     return {
         "query": result.query,
         "strategy": str(result.strategy),
         "top_k": top_k,
-        "timings_ms": result.timings_ms,
+        "timings_ms": {k: _finite(v, 1) for k, v in result.timings_ms.items()},
         "results": [
             {
                 "chunk_id": str(c.chunk_id),
                 "document_id": str(c.document_id),
                 "pages": [c.page_start, c.page_end],
-                "score": round(c.score, 6),
+                "score": _finite(c.score),
                 "dense_rank": c.dense_rank,
                 "bm25_rank": c.bm25_rank,
                 "fused_rank": c.fused_rank,
-                "rerank_score": c.rerank_score,
+                "rerank_score": _finite(c.rerank_score, 4),
             }
             for c in result.chunks
         ],
@@ -193,7 +201,9 @@ class RagAnswerService:
         """The cross-encoder's score is calibrated (0–1), so it can gate answers. Other
         strategies' scores aren't comparable across queries; there the LLM decides."""
         best = found.chunks[0].rerank_score
-        return best is None or best >= self.settings.answer_min_relevance
+        if best is None:
+            return True
+        return math.isfinite(best) and best >= self.settings.answer_min_relevance
 
     def _standalone_question(self, request: AnswerRequest) -> str:
         history = [(m.role.value, m.content) for m in request.history][-self.settings.answer_history_messages :]
