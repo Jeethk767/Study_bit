@@ -1,0 +1,2390 @@
+{
+  "dataset": "ncert_biology.jsonl",
+  "settings": {
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_backend": "onnx",
+    "chunk_size_tokens": 300,
+    "chunk_overlap_tokens": 50,
+    "answer_strategy": "hybrid_rerank",
+    "answer_top_k": 5,
+    "answer_min_relevance": 0.05,
+    "llm_model": "openai/gpt-oss-120b",
+    "judge_model": "llama-3.3-70b-versatile"
+  },
+  "retrieval": {
+    "dense": {
+      "questions": 20,
+      "hit@1": 0.8,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.75,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.8833,
+      "avg_latency_ms": 410.9
+    },
+    "dense_mmr": {
+      "questions": 20,
+      "hit@1": 0.8,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.75,
+      "recall@3": 0.975,
+      "recall@5": 0.975,
+      "recall@10": 1.0,
+      "mrr": 0.8833,
+      "avg_latency_ms": 74.4
+    },
+    "bm25": {
+      "questions": 20,
+      "hit@1": 0.8,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.75,
+      "recall@3": 0.975,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.9,
+      "avg_latency_ms": 4.0
+    },
+    "hybrid": {
+      "questions": 20,
+      "hit@1": 0.85,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.8,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.925,
+      "avg_latency_ms": 82.8
+    },
+    "hybrid_rerank": {
+      "questions": 20,
+      "hit@1": 0.9,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "recall@1": 0.85,
+      "recall@3": 0.975,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.95,
+      "avg_latency_ms": 824.8
+    }
+  },
+  "retrieval_details": {
+    "dense": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      }
+    ],
+    "dense_mmr": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-9",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 3,
+        "rr": 0.3333333333333333,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      }
+    ],
+    "bm25": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.7-9"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.6-7"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.7-9",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.9-9"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.7-8",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-10"
+        ]
+      }
+    ],
+    "hybrid_rerank": [
+      {
+        "id": "eco-01",
+        "question": "What are the two main structural features of an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.9-10",
+          "12. Ecosystem.pdf p.1-2"
+        ]
+      },
+      {
+        "id": "eco-02",
+        "question": "What is meant by stratification in an ecosystem?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.10-11"
+        ]
+      },
+      {
+        "id": "eco-03",
+        "question": "Name the four functional aspects of an ecosystem.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.1-2",
+          "12. Ecosystem.pdf p.2-2"
+        ]
+      },
+      {
+        "id": "eco-04",
+        "question": "How is primary production defined?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-05",
+        "question": "In which units is primary productivity expressed?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.2-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-06",
+        "question": "How is net primary productivity related to gross primary productivity?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-07",
+        "question": "What is secondary productivity?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-08",
+        "question": "Why do people call the earthworm a friend of farmers?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-09",
+        "question": "What are the steps involved in decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.4-5"
+        ]
+      },
+      {
+        "id": "eco-10",
+        "question": "What happens to nutrients during leaching?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-11",
+        "question": "What is catabolism in the context of decomposition?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-12",
+        "question": "What is humus and why does it matter?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      },
+      {
+        "id": "eco-13",
+        "question": "Which factors control how fast decomposition happens?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.3-4",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-14",
+        "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+        "first_relevant_rank": 2,
+        "rr": 0.5,
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.11-11",
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.2-3"
+        ]
+      },
+      {
+        "id": "eco-15",
+        "question": "How much of the PAR do plants actually capture?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.4-5",
+          "12. Ecosystem.pdf p.10-10",
+          "12. Ecosystem.pdf p.3-3"
+        ]
+      },
+      {
+        "id": "eco-16",
+        "question": "Which organisms are the major producers on land?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-5",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6"
+        ]
+      },
+      {
+        "id": "eco-17",
+        "question": "Give an example of a simple grazing food chain.",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.11-11"
+        ]
+      },
+      {
+        "id": "eco-18",
+        "question": "What does the detritus food chain begin with?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-5"
+        ]
+      },
+      {
+        "id": "eco-19",
+        "question": "What are saprotrophs?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.10-11",
+          "12. Ecosystem.pdf p.3-4"
+        ]
+      },
+      {
+        "id": "eco-20",
+        "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+        "first_relevant_rank": 1,
+        "rr": 1.0,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "top_pages": [
+          "12. Ecosystem.pdf p.6-7",
+          "12. Ecosystem.pdf p.5-6",
+          "12. Ecosystem.pdf p.7-8"
+        ]
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.001,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.005,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.01,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.02,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.0,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.05,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.1,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.1,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.1,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.15,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.3,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.3,
+      "f1": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_refusal_rate": 0.45,
+      "f1": 0.0
+    }
+  ],
+  "recommended_threshold": {
+    "threshold": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "false_refusal_rate": 0.0,
+    "f1": 0.0
+  },
+  "answers": {
+    "questions": 20,
+    "errors": 1,
+    "answered": 17,
+    "faithfulness": null,
+    "judged_answers": 0,
+    "citation_accuracy": 0.7745,
+    "answers_without_citations": 0,
+    "refusal_precision": 0.0,
+    "refusal_recall": 0.0,
+    "false_refusal_rate": 0.1053,
+    "avg_latency_ms": 8539.4
+  },
+  "answer_details": [
+    {
+      "id": "eco-01",
+      "question": "What are the two main structural features of an ecosystem?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "The two main structural features of an ecosystem are **species composition** and **stratification**[1][3].",
+      "latency_ms": 2107,
+      "citations": [
+        "12. Ecosystem.pdf p.1-2",
+        "12. Ecosystem.pdf p.1-2"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-02",
+      "question": "What is meant by stratification in an ecosystem?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Stratification is the vertical distribution of different species that occupy distinct levels or layers within an ecosystem, such as trees in the upper layer, shrubs in the middle layer, and herbs or grasses in the lower layer[1].",
+      "latency_ms": 1417,
+      "citations": [
+        "12. Ecosystem.pdf p.1-2"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-03",
+      "question": "Name the four functional aspects of an ecosystem.",
+      "answerable": true,
+      "status": "answered",
+      "answer": "- Productivity \n- Decomposition \n- Energy flow \n- Nutrient cycling[2][3]",
+      "latency_ms": 1224,
+      "citations": [
+        "12. Ecosystem.pdf p.1-2",
+        "12. Ecosystem.pdf p.2-2"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-04",
+      "question": "How is primary production defined?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Primary production is the amount of biomass or organic matter that producers generate per unit area over a given time period through photosynthesis. It is expressed as weight (e.g.,\u202fg\u202fm\u207b\u00b2) or energy (e.g.,\u202fkcal\u202fm\u207b\u00b2) and can be divided into gross primary productivity (the total rate of organic matter production) and net primary productivity (the portion remaining after plant respiration)[1][2]",
+      "latency_ms": 1370,
+      "citations": [
+        "12. Ecosystem.pdf p.2-3",
+        "12. Ecosystem.pdf p.10-10"
+      ],
+      "citation_accuracy": 0.5,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-05",
+      "question": "In which units is primary productivity expressed?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Primary productivity is expressed as a weight per unit area (e.g.,\u202fg\u202fm\u207b\u00b2) or as an energy per unit area (e.g.,\u202fkcal\u202fm\u207b\u00b2). When the rate of biomass production is given, the units include time, such as\u202fg\u202fm\u207b\u00b2\u202fyr\u207b\u00b9\u202for\u202fkcal\u202fm\u207b\u00b2\u202fyr\u207b\u00b9\u202f[1].",
+      "latency_ms": 5900,
+      "citations": [
+        "12. Ecosystem.pdf p.2-3"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-06",
+      "question": "How is net primary productivity related to gross primary productivity?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Net primary productivity (NPP) is the portion of gross primary productivity (GPP) that remains after the producers\u2019 own respiratory losses are subtracted; mathematically, NPP\u202f=\u202fGPP\u202f\u2212\u202fR (respiration)[1][3].",
+      "latency_ms": 16581,
+      "citations": [
+        "12. Ecosystem.pdf p.10-10",
+        "12. Ecosystem.pdf p.2-3"
+      ],
+      "citation_accuracy": 0.5,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-07",
+      "question": "What is secondary productivity?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Secondary productivity is the rate at which consumers (heterotrophic organisms) form new organic matter\u2014that is, the amount of biomass they add through growth and reproduction [1][3][4].",
+      "latency_ms": 14284,
+      "citations": [
+        "12. Ecosystem.pdf p.3-3",
+        "12. Ecosystem.pdf p.2-3",
+        "12. Ecosystem.pdf p.11-11"
+      ],
+      "citation_accuracy": 0.6666666666666666,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-08",
+      "question": "Why do people call the earthworm a friend of farmers?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Earthworms help farmers because they break down complex organic matter and fragment detritus into smaller particles, speeding up decomposition and improving soil structure[1][2]",
+      "latency_ms": 13204,
+      "citations": [
+        "12. Ecosystem.pdf p.3-3",
+        "12. Ecosystem.pdf p.3-4"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-09",
+      "question": "What are the steps involved in decomposition?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "The decomposition process proceeds through several sequential steps:\n\n1. **Fragmentation** \u2013 detritivores such as earthworms break detritus into smaller particles. \n2. **Leaching** \u2013 water\u2011soluble inorganic nutrients are dissolved and move down into the soil horizon. \n3. **Catabolism** \u2013 bacterial and fungal enzymes chemically degrade detritus into simpler inorganic substances. \n4. **Humification** \u2013 the formation of dark, amorphous humus, a resistant colloidal material that stores nutrients. \n5. **Mineralisation** \u2013 microbes further break down humus, releasing inorganic nutrients back into the soil. \n\nThese steps are described in the source material[1][5].",
+      "latency_ms": 10866,
+      "citations": [
+        "12. Ecosystem.pdf p.3-4",
+        "12. Ecosystem.pdf p.9-10"
+      ],
+      "citation_accuracy": 0.5,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-10",
+      "question": "What happens to nutrients during leaching?",
+      "answerable": true,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m8p059tje6nrrxa746sxmwzs` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5839, Requested 2210. Please try again in 367.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "eco-11",
+      "question": "What is catabolism in the context of decomposition?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Catabolism is the stage of decomposition in which bacterial and fungal enzymes break down detritus into simpler inorganic substances such as carbon dioxide, water and mineral nutrients[1]. It is one of the three main processes of decomposition, alongside fragmentation and leaching[2].",
+      "latency_ms": 1581,
+      "citations": [
+        "12. Ecosystem.pdf p.3-4",
+        "12. Ecosystem.pdf p.10-10"
+      ],
+      "citation_accuracy": 0.5,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-12",
+      "question": "What is humus and why does it matter?",
+      "answerable": true,
+      "status": "insufficient_context",
+      "answer": "I couldn't find this in your documents, so I won't guess. Try rephrasing the question, or check that the right documents are part of this conversation.",
+      "latency_ms": 578,
+      "citations": []
+    },
+    {
+      "id": "eco-13",
+      "question": "Which factors control how fast decomposition happens?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "The speed of decomposition is controlled by \n\n* **Climatic factors** \u2013 especially temperature and soil moisture, which affect microbial activity[1][2]. \n* **Chemical composition of the detritus** \u2013 detritus rich in lignin or chitin decomposes more slowly, while material high in nitrogen or water\u2011soluble substances (e.g., sugars) decomposes more quickly[2].",
+      "latency_ms": 13293,
+      "citations": [
+        "12. Ecosystem.pdf p.4-5",
+        "12. Ecosystem.pdf p.3-4"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-14",
+      "question": "What fraction of incoming sunlight is photosynthetically active radiation?",
+      "answerable": true,
+      "status": "insufficient_context",
+      "answer": "I couldn't find this in your documents, so I won't guess. Try rephrasing the question, or check that the right documents are part of this conversation.",
+      "latency_ms": 695,
+      "citations": []
+    },
+    {
+      "id": "eco-15",
+      "question": "How much of the PAR do plants actually capture?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Plants capture only a small fraction of the incident photosynthetically active radiation\u2014about\u202f2\u202fto\u202f10\u202fpercent of the PAR reaches the producers as captured energy[2].",
+      "latency_ms": 13541,
+      "citations": [
+        "12. Ecosystem.pdf p.10-10"
+      ],
+      "citation_accuracy": 0.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-16",
+      "question": "Which organisms are the major producers on land?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "The major producers on land are herbaceous and woody plants[1].",
+      "latency_ms": 14630,
+      "citations": [
+        "12. Ecosystem.pdf p.5-5"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-17",
+      "question": "Give an example of a simple grazing food chain.",
+      "answerable": true,
+      "status": "answered",
+      "answer": "A simple grazing food chain is:\n\n**Grass\u202f\u2192\u202fGoat\u202f\u2192\u202fMan**[1]",
+      "latency_ms": 13896,
+      "citations": [
+        "12. Ecosystem.pdf p.5-6"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-18",
+      "question": "What does the detritus food chain begin with?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "The detritus food chain starts with dead organic matter (detritus) produced when organisms die[1][5]",
+      "latency_ms": 13093,
+      "citations": [
+        "12. Ecosystem.pdf p.5-6",
+        "12. Ecosystem.pdf p.7-8"
+      ],
+      "citation_accuracy": 0.5,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-19",
+      "question": "What are saprotrophs?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Saprotrophs are heterotrophic organisms\u2014primarily fungi and bacteria\u2014that obtain their energy and nutrients by breaking down dead organic matter (detritus). They act as decomposers, secreting enzymes that decompose dead and waste materials into simpler inorganic substances for absorption[1].",
+      "latency_ms": 12037,
+      "citations": [
+        "12. Ecosystem.pdf p.5-6"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    },
+    {
+      "id": "eco-20",
+      "question": "On land, does more energy flow through the grazing or the detritus food chain?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "More energy flows through the detritus food chain than through the grazing food chain in terrestrial ecosystems [1].",
+      "latency_ms": 11952,
+      "citations": [
+        "12. Ecosystem.pdf p.6-7"
+      ],
+      "citation_accuracy": 1.0,
+      "faithfulness": null,
+      "claims": [],
+      "judge_error": "judge call failed: NotFoundError: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}"
+    }
+  ]
+}
