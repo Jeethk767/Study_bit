@@ -60,6 +60,11 @@ def test_refusal_scores_and_threshold_choice():
 # --- judge ----------------------------------------------------------------------------------------
 
 
+def test_parse_judgement_ignores_thinking():
+    text = '<think>The {format} needs claims... {"claims": []} no wait</think>\n{"claims": [{"claim": "A", "supported": true}]}'
+    assert parse_judgement(text).score == 1.0
+
+
 def test_parse_judgement():
     good = parse_judgement('Sure! {"claims": [{"claim": "A", "supported": true}, {"claim": "B", "supported": false}]}')
     assert good.score == 0.5 and good.error is None

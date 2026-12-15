@@ -35,6 +35,10 @@ class Judgement:
 
 
 def parse_judgement(text: str) -> Judgement:
+    # Reasoning models (e.g. Qwen) may think aloud in <think>…</think> first; that text can
+    # contain braces that aren't the answer, so drop it before looking for the JSON.
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S | re.I)
+    text = re.sub(r"^.*</think>", "", text, flags=re.S | re.I)  # an unclosed opening tag was cut off
     match = re.search(r"\{.*\}", text, re.S)
     if not match:
         return Judgement(error="judge returned no JSON")

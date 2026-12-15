@@ -30,7 +30,11 @@ From `backend/`, with the database and ChromaDB running and `.env` set up as for
 python -m app.evaluation --skip-answers   # retrieval only: no Groq calls, a minute or two
 python -m app.evaluation                  # everything: ~68 answers + judge calls on Groq
 python -m app.evaluation --limit 10       # quick try on the first 10 questions
-python -m app.evaluation --judge-model <groq-model>   # judge with a different model (recommended)
+python -m app.evaluation --judge-model qwen/qwen3.8-27b --pause 5   # judge with a different model family
+
+# The answer and judge models are checked before the run starts. To see which models your
+# Groq key can use: GET https://api.groq.com/openai/v1/models. --pause N waits N seconds between
+# questions, which keeps a free-tier key under Groq's per-minute limits.
 ```
 
 It processes the PDFs for a separate evaluation account (your documents and conversations are
