@@ -296,6 +296,44 @@ about the sample chapters (58 answerable, 10 not): Hit@K, Recall@K and MRR for e
 strategy, the best relevance threshold, and answer faithfulness (LLM judge), citation accuracy
 and refusals. See [`eval/README.md`](eval/README.md).
 
+### Results (December 2026)
+
+Embeddings `all-mpnet-base-v2`, reranker `ms-marco-MiniLM-L-6-v2` (ONNX Runtime), 300-token
+chunks, answers by `openai/gpt-oss-120b`, judged by `qwen/qwen3.8-27b`.
+
+**Retrieval** (58 answerable questions):
+
+| Strategy | Hit@1 | Hit@3 | MRR |
+|---|---|---|---|
+| `dense` (embeddings only) | 74.1% | 94.8% | 0.846 |
+| `dense_mmr` (the original prototype) | 74.1% | 86.2% | 0.813 |
+| `bm25` (keywords only) | 87.9% | 100.0% | 0.937 |
+| `hybrid` (dense + BM25, RRF) | **89.7%** | **100.0%** | **0.945** |
+| `hybrid_rerank` (+ cross-encoder) | **89.7%** | 98.3% | 0.941 |
+
+Fusing keyword and embedding search puts the right page first for 89.7% of questions, against
+74.1% for embeddings alone (the prototype's approach ranks lowest overall). On this set the
+cross-encoder doesn't improve ranking further; its value is a calibrated relevance score.
+
+**Answers and refusals:**
+
+| Metric | Result |
+|---|---|
+| Faithfulness: claims supported by the cited passages | 89.0% (45 answers judged) |
+| Citation accuracy: citations pointing at a correct page | 93.0% |
+| Answers without any citation | 0 |
+| Unanswerable questions refused | 100% (10 of 10) |
+| Answerable questions wrongly refused | 4.3% |
+
+The relevance threshold was tuned from these runs: the initial guess (0.05) wrongly refused 12%
+of answerable questions; 0.005 refuses every unanswerable question while wrongly refusing 3.4%.
+
+**Caveats.** The set is small (68 questions, two chapters), so differences of a few points can
+be noise. Factual textbook questions share many terms with the text, which favours keyword
+search. Faithfulness is judged by an LLM, which can itself be wrong. 11 of the 68 answers hit the
+Groq free tier's daily request limit, so the answer metrics cover 57 questions (the retrieval
+metrics cover all 58 answerable ones). Full report: `eval/results/`.
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
