@@ -5,8 +5,8 @@ A multi-user study assistant: upload PDFs, then ask questions about them in a co
 This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](legacy/)) as a
 proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
 real document processing: each PDF is split into page-numbered passages and embedded into
-ChromaDB (phase 2), and hybrid search over them (phase 3). Groq answers come next; until then,
-chat replies with a placeholder.
+ChromaDB (phase 2), hybrid search over them (phase 3), and cited answers from Groq that say so
+when the documents don't cover a question (phase 4).
 
 | Layer | Technology |
 |---|---|
@@ -18,6 +18,7 @@ chat replies with a placeholder.
 | Embeddings | Hugging Face `sentence-transformers/all-mpnet-base-v2` (PyTorch) |
 | Vector store | ChromaDB |
 | Search | Dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`) |
+| Answers | Groq (`openai/gpt-oss-120b`) via LangChain, with validated page citations |
 | Frontend | Streamlit (later phase) |
 
 ## Project layout
@@ -34,6 +35,9 @@ backend/
     services/          business logic: auth, documents, conversations, chat
       ingestion/       parser (PDF → pages), chunker (pages → passages), embedder, pipeline
       retrieval/       BM25, rank fusion + MMR, reranker, retriever (the search strategies)
+      generation/      Groq chat model, prompts, citation checking
+      answer_service.py  rewrite → search → relevance check → answer → validate citations
+      video_service.py   optional YouTube suggestions
     storage/           file storage interface + local-disk implementation
     vectorstore/       vector store interface + ChromaDB adapter
     api/               dependencies and routes
@@ -174,8 +178,9 @@ All routes are under `/api`. Every one except register, login and health needs
 | GET | `/conversations` | Your conversations, most recently active first |
 | POST | `/conversations` | Start one (optional `title`, `document_ids`) |
 | DELETE | `/conversations/{id}` | Delete it and its messages |
-| POST | `/chat` | Ask a question: `message`, plus `conversation_id` to continue or `document_ids` to start new |
+| POST | `/chat` | Ask a question: `message`, plus `conversation_id` to continue or `document_ids` to start new. Returns the cited answer and its `status` |
 | GET | `/chat/history/{conversation_id}` | Messages, oldest first (`limit`, `offset`) |
+| GET | `/chat/messages/{id}/videos` | YouTube suggestions for an answer (optional plugin; `enabled: false` when off) |
 | GET | `/health`, `/health/ready` | Liveness; readiness of database, storage and vector store |
 
 Errors always look like `{"error": {"code": "...", "message": "...", "details": ...}}`.
@@ -245,11 +250,40 @@ contributed. Searches only ever cover the caller's own processed documents: the 
 is applied inside ChromaDB and again when passages are loaded from Postgres, and vectors
 without a matching chunk row are ignored.
 
+## Answers
+
+`POST /api/chat` answers from your documents only:
+
+1. **Rewrite** a follow-up ("which organisms are part of it?") into a standalone question using
+   the conversation so far, so search knows what "it" means.
+2. **Search** the conversation's documents (all your documents if none are attached) with the
+   default `hybrid_rerank` strategy, taking the top `ANSWER_TOP_K` passages.
+3. **Relevance check:** if the best passage's reranker score is below `ANSWER_MIN_RELEVANCE`,
+   reply that the documents don't cover it, without calling the model at all.
+4. **Generate** with Groq. The model sees numbered passages with their titles and pages and must
+   cite every statement as `[n]`, or reply `INSUFFICIENT_CONTEXT` if the passages don't contain
+   the answer.
+5. **Validate citations:** markers that don't match a passage (a model can invent `[7]` when
+   given five) are removed. Each remaining one is stored with its document title and pages.
+
+Every assistant message has a `status`: `answered`, or `insufficient_context` when the
+documents don't contain the answer. Citations keep the document title and pages even if the
+document is later deleted. Each answer also stores the model, token usage, latency and a
+retrieval trace (every passage considered, with its rank at each stage) for debugging and for
+the evaluation phase.
+
+Without `GROQ_API_KEY`, everything else works and chat returns 503 explaining what's missing.
+
+**YouTube suggestions** (optional, `YOUTUBE_ENABLED=true` plus `YOUTUBE_API_KEY`): uses the
+official YouTube Data API with the answer's standalone question. The prototype's scraper
+library is unmaintained, so it was dropped. Suggestions are fetched separately from the answer,
+so they can never slow it down, and stored per answer to save API quota.
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
 2. ~~Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB~~
 3. ~~Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking~~
-4. Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin
+4. ~~Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin~~
 5. Evaluation: Recall@K, MRR, faithfulness
 6. Streamlit frontend

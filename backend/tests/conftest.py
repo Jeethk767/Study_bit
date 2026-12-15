@@ -105,6 +105,7 @@ def settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
         chunk_size_tokens=120,
         chunk_overlap_tokens=20,
         reranker_provider="term-overlap",
+        llm_provider="extractive",
     )
 
 

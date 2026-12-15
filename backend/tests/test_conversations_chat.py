@@ -39,8 +39,11 @@ def test_chat_starts_a_conversation(client, alice, worker):
     assert body["conversation"]["document_ids"] == [doc_id]
     assert body["user_message"]["role"] == "user"
     assert body["user_message"]["content"] == "What is   natural selection?"  # stripped, not rewritten
-    assert body["assistant_message"]["role"] == "assistant"
-    assert "1 document(s), 1 of them processed" in body["assistant_message"]["content"]
+    answer = body["assistant_message"]
+    assert answer["role"] == "assistant"
+    assert answer["status"] == "answered"
+    assert "Natural selection" in answer["content"]
+    assert answer["citations"] and answer["citations"][0]["document_id"] == doc_id
 
 
 def test_chat_continues_a_conversation_and_history_is_ordered(client, alice):

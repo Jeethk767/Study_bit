@@ -134,7 +134,10 @@ def main() -> None:
         ),
         200,
     ).json()
-    print(f"      → assistant: {turn['assistant_message']['content'][:90]}…")
+    reply = turn["assistant_message"]
+    s.check("answer has a status", reply["status"] in ("answered", "insufficient_context"), reply)
+    cites = ", ".join(f"[{c['marker']}] p.{c['page_start']}-{c['page_end']}" for c in reply["citations"])
+    print(f"      → {reply['status']}: {reply['content'][:110]}… {cites}")
     new_turn = s.expect(
         "POST /api/chat (new conversation)",
         s.http.post("/api/chat", headers=alice, json={"message": "Explain Hardy-Weinberg", "document_ids": [doc_id]}),
