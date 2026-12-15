@@ -18,7 +18,7 @@ from app.db.session import create_db_engine, create_session_factory
 from app.evaluation.dataset import load_dataset, take_sample
 from app.evaluation.report import to_markdown, write_report
 from app.evaluation.runner import EvalComponents, EvaluationRunner
-from app.services.generation.llm import GroqChatModel, build_chat_models
+from app.services.generation.llm import ChatMessage, GroqChatModel, LLMError, build_chat_models
 from app.services.ingestion.chunker import TokenChunker
 from app.services.ingestion.embedder import build_embedder
 from app.services.ingestion.parser import PyMuPdfParser
@@ -47,6 +47,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-retries", type=int, default=6, help="Groq retries per call, with backoff (rate limits)")
     parser.add_argument("--pause", type=float, default=0.0, help="seconds to wait between questions")
     return parser.parse_args()
+
+
+def check_model(role: str, model) -> None:
+    """One tiny call before the run, so a wrong model name or key fails in seconds rather than
+    after many answers' worth of API calls."""
+    try:
+        model.complete([ChatMessage("user", "Reply with the word OK.")], max_tokens=20)
+    except LLMError as exc:
+        raise SystemExit(
+            f"The {role} model {model.model_name!r} can't be used: {exc}\n"
+            "List the models your key can use with GET https://api.groq.com/openai/v1/models"
+        ) from exc
 
 
 def main() -> None:
@@ -81,6 +93,10 @@ def main() -> None:
                 max_retries=settings.llm_max_retries,
                 max_tokens=2000,
             )
+
+    for role, model in (("answer", chat_model), ("judge", judge_model)):
+        if model is not None:
+            check_model(role, model)
 
     runner = EvaluationRunner(
         pause_seconds=args.pause,
