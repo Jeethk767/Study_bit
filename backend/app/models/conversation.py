@@ -3,19 +3,25 @@ import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Index, String, Table, Text, func
+from sqlalchemy import CheckConstraint, Column, DateTime, ForeignKey, Index, String, Table, Text, UniqueConstraint, func
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin, string_enum
 
 if TYPE_CHECKING:
-    from app.models.document import Document
+    from app.models.document import Chunk, Document
     from app.models.user import User
 
 
 class MessageRole(enum.StrEnum):
     USER = "user"
     ASSISTANT = "assistant"
+
+
+class AnswerStatus(enum.StrEnum):
+    ANSWERED = "answered"
+    INSUFFICIENT_CONTEXT = "insufficient_context"  # the documents don't contain the answer
 
 
 # Which documents a conversation is about. Deleting either side removes the link.
@@ -59,4 +65,76 @@ class Message(UUIDPrimaryKeyMixin, Base):
     # answer saved together would tie and lose their order.
     created_at: Mapped[datetime] = mapped_column(server_default=func.clock_timestamp())
 
+    # --- set on assistant messages only -------------------------------------------
+    status: Mapped[AnswerStatus | None] = mapped_column(string_enum(AnswerStatus, "answer_status"))
+    # The follow-up question rewritten to stand alone, as it was searched.
+    rewritten_query: Mapped[str | None] = mapped_column(Text)
+    model: Mapped[str | None] = mapped_column(String(100))
+    latency_ms: Mapped[int | None]
+    prompt_tokens: Mapped[int | None]
+    completion_tokens: Mapped[int | None]
+    # What retrieval returned (strategy, candidates with ranks and scores, timings): for
+    # debugging an answer and for the evaluation phase.
+    retrieval_trace: Mapped[dict | None] = mapped_column(JSONB)
+
     conversation: Mapped[Conversation] = relationship(back_populates="messages")
+    citations: Mapped[list["Citation"]] = relationship(
+        back_populates="message", cascade="all, delete-orphan", passive_deletes=True, order_by="Citation.marker"
+    )
+    videos: Mapped[list["MessageVideo"]] = relationship(
+        back_populates="message", cascade="all, delete-orphan", passive_deletes=True, order_by="MessageVideo.rank"
+    )
+
+
+class Citation(UUIDPrimaryKeyMixin, Base):
+    """A source an answer cites as [marker].
+
+    The document title and pages are copied here on purpose: if the document is later deleted,
+    the chunk and document links become NULL but the conversation history still shows what was
+    cited. That is the one deliberate duplication of document data.
+    """
+
+    __tablename__ = "citations"
+    __table_args__ = (
+        UniqueConstraint("message_id", "marker"),
+        CheckConstraint("marker >= 1", name="marker_positive"),
+        CheckConstraint("page_start >= 1 AND page_end >= page_start", name="page_range_valid"),
+    )
+
+    message_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("messages.id", ondelete="CASCADE"))
+    marker: Mapped[int]
+    chunk_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("chunks.id", ondelete="SET NULL"), index=True)
+    document_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("documents.id", ondelete="SET NULL"), index=True)
+    document_title: Mapped[str] = mapped_column(String(255))
+    page_start: Mapped[int]
+    page_end: Mapped[int]
+    score: Mapped[float | None]
+
+    message: Mapped[Message] = relationship(back_populates="citations")
+    chunk: Mapped["Chunk | None"] = relationship()
+
+    @property
+    def text(self) -> str | None:
+        """The cited passage, while its document still exists."""
+        return self.chunk.text if self.chunk is not None else None
+
+
+class MessageVideo(UUIDPrimaryKeyMixin, Base):
+    """YouTube videos suggested for an answer (optional plugin). Stored so each answer's
+    suggestions are fetched once, which also saves API quota."""
+
+    __tablename__ = "message_videos"
+    __table_args__ = (UniqueConstraint("message_id", "rank"), CheckConstraint("rank >= 1", name="rank_positive"))
+
+    message_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("messages.id", ondelete="CASCADE"))
+    rank: Mapped[int]
+    video_id: Mapped[str] = mapped_column(String(32))
+    title: Mapped[str] = mapped_column(String(300))
+    channel: Mapped[str | None] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+    message: Mapped[Message] = relationship(back_populates="videos")
+
+    @property
+    def url(self) -> str:
+        return f"https://www.youtube.com/watch?v={self.video_id}"
