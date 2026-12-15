@@ -99,8 +99,9 @@ stops it restarting whenever files inside `.venv` change.
 
 The worker's **first start downloads the embedding model** (about 420 MB) from Hugging Face
 into your cache, and the API's **first search** downloads the reranker (about 90 MB) and loads
-both models, so it takes a few seconds; later searches are fast. On an Apple Silicon Mac, `EMBEDDING_DEVICE=mps`
-in `.env` uses the GPU.
+both models, so it takes a few seconds; later searches are fast. Keep `EMBEDDING_DEVICE=cpu` on a
+Mac: PyTorch's Apple GPU backend (`mps`) depends on the macOS version and has crashed or returned
+invalid scores in testing, while the CPU is reliable and fast enough for these small models.
 
 Open http://localhost:8000 (it redirects to the API docs). Register, then click **Authorize**
 and log in with your email as the username to try every endpoint from the browser.

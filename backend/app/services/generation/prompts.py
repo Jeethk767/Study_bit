@@ -16,7 +16,8 @@ the numbered sources, which are passages from the student's own documents.
 Rules:
 - Support every statement with the number of the source it comes from, in square brackets, \
 e.g. "Decomposers break down detritus [2]." Use [1][3] when a statement draws on several sources. \
-Cite only sources that really support the statement.
+Use plain square brackets exactly like that, not 【1】 or other styles. Cite only sources that \
+really support the statement.
 - Do not use outside knowledge, even if you know the answer.
 - If the sources do not contain the answer, reply with exactly {INSUFFICIENT_SENTINEL} and nothing else.
 - If they answer only part of the question, answer that part and say briefly what isn't covered.

@@ -350,3 +350,19 @@ def test_trace_never_contains_nan():
 
     json.dumps(trace, allow_nan=False)  # raises if any NaN/inf slipped through
     assert trace["results"][0]["score"] is None and trace["timings_ms"]["rerank"] is None
+
+
+def test_full_width_and_dagger_citations_are_understood():
+    # Seen from openai/gpt-oss-120b on Groq: "…(detritus).【1】"
+    text, cited = validate_citations("It starts with dead organic matter (detritus).【1】", 3)
+    assert text == "It starts with dead organic matter (detritus).[1]" and cited == [1]
+    text, cited = validate_citations("A【1†source】 and B【2, 3】 and C［4］ and D [1†L3-L5].", 4)
+    assert text == "A[1] and B[2][3] and C[4] and D [1]." and cited == [1, 2, 3, 4]
+    assert validate_citations("Bad【9】.", 3) == ("Bad.", [])
+
+
+def test_wide_bracket_answer_gets_its_citations_saved(make_client):
+    client, headers, doc_id = make_client(ScriptedModel(["Rubisco fixes carbon dioxide.【1】"]))
+    answer = ask(client, headers, "What does rubisco fix in the Calvin cycle?").json()["assistant_message"]
+    assert answer["content"] == "Rubisco fixes carbon dioxide.[1]"
+    assert [c["marker"] for c in answer["citations"]] == [1] and answer["citations"][0]["document_id"] == doc_id
