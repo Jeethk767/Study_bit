@@ -1,6 +1,6 @@
-# Local development stack: postgres, chroma, migrations, api, worker. Copy .env.example to .env and fill it in first.
+# Local development stack: postgres, chroma, migrations, api, worker, frontend. Copy .env.example to .env and fill it in first.
 #   docker compose up --build
-# API docs: http://localhost:8000/api/docs
+# App: http://localhost:8501   API docs: http://localhost:8000/api/docs
 
 services:
   postgres:
@@ -79,6 +79,16 @@ services:
       chroma:
         condition: service_healthy
     stop_grace_period: 30s  # lets the current job finish
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_BASE_URL: http://api:8000   # server-to-server inside the compose network
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:

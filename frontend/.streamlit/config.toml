@@ -1,0 +1,10 @@
+[client]
+# Hide the developer toolbar ("Deploy", rerun options) from users.
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Matches MAX_UPLOAD_SIZE_MB on the API; the API enforces the real limit.
+maxUploadSize = 25
