@@ -7,7 +7,11 @@ requires-python = ">=3.12"
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra"
-filterwarnings = ["error::sqlalchemy.exc.SAWarning"]
+filterwarnings = [
+    "error::sqlalchemy.exc.SAWarning",
+    # The frontend client passes per-request timeouts, which TestClient ignores.
+    "ignore:You should not use the 'timeout' argument with the TestClient",
+]
 
 [tool.ruff]
 line-length = 120

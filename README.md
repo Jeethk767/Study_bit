@@ -6,8 +6,8 @@ This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](le
 proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
 real document processing: each PDF is split into page-numbered passages and embedded into
 ChromaDB (phase 2), hybrid search over them (phase 3), cited answers from Groq that say so when
-the documents don't cover a question (phase 4), and an evaluation suite that measures all of it
-(phase 5).
+the documents don't cover a question (phase 4), an evaluation suite that measures all of it
+(phase 5), and a Streamlit web app (phase 6).
 
 | Layer | Technology |
 |---|---|
@@ -20,7 +20,7 @@ the documents don't cover a question (phase 4), and an evaluation suite that mea
 | Vector store | ChromaDB |
 | Search | Dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`) |
 | Answers | Groq (`openai/gpt-oss-120b`) via LangChain, with validated page citations |
-| Frontend | Streamlit (later phase) |
+| Frontend | Streamlit (talks to the API over HTTP only) |
 
 ## Project layout
 
@@ -47,6 +47,11 @@ backend/
   alembic/             migrations
   tests/               pytest suite (runs against real PostgreSQL)
   scripts/smoke_test.py   end-to-end check against a running server
+frontend/
+  app.py               Streamlit entry: login gate and navigation
+  app_pages/           Chat, Library, Search, Log in
+  studypal_ui/         API client, session handling, page views, display helpers
+  tests/               page tests (Streamlit AppTest with a fake API)
 data/                  sample PDFs (used for testing)
 legacy/                the original prototype, untouched
 eval/                  labelled question set, evaluation guide, saved reports
@@ -106,8 +111,19 @@ both models, so it takes a few seconds; later searches are fast. Keep `EMBEDDING
 Mac: PyTorch's Apple GPU backend (`mps`) depends on the macOS version and has crashed or returned
 invalid scores in testing, while the CPU is reliable and fast enough for these small models.
 
-Open http://localhost:8000 (it redirects to the API docs). Register, then click **Authorize**
-and log in with your email as the username to try every endpoint from the browser.
+**5. Run the web app** in a third terminal (any Python environment with the frontend's
+requirements; the backend's `.venv` works after `pip install -r ../frontend/requirements.txt`):
+
+```bash
+cd frontend
+streamlit run app.py          # opens http://localhost:8501
+```
+
+It talks to the API at `API_BASE_URL` (default `http://localhost:8000`). Create an account,
+upload PDFs in **Library**, then ask about them in **Chat**; **Search** shows what each search
+strategy finds.
+
+The API's interactive docs are at http://localhost:8000 (redirects to `/api/docs`).
 
 ### Everything in Docker
 
@@ -116,8 +132,8 @@ cp .env.example .env    # fill in POSTGRES_PASSWORD, DATABASE_URL and JWT_SECRET
 docker compose up --build
 ```
 
-Compose starts Postgres and ChromaDB, runs the migrations once, then starts the API and the
-worker. They share one uploads volume; the embedding model is cached in a `models` volume.
+Compose starts Postgres and ChromaDB, runs the migrations once, then starts the API, the
+worker and the web app (http://localhost:8501). They share one uploads volume; the embedding model is cached in a `models` volume.
 
 ## Migrations
 
@@ -334,6 +350,22 @@ search. Faithfulness is judged by an LLM, which can itself be wrong. 11 of the 6
 Groq free tier's daily request limit, so the answer metrics cover 57 questions (the retrieval
 metrics cover all 58 answerable ones). Full report: `eval/results/`.
 
+## Web app
+
+A Streamlit app (`frontend/`) with three pages:
+
+- **Chat:** conversations in the sidebar; pick which documents a new conversation covers (or
+  all); answers show numbered sources you can expand to read the cited passage and its pages; a
+  clear notice when the documents don't cover a question; optional related videos.
+- **Library:** upload PDFs; status updates live while they're processed; view a document's
+  passages; delete with confirmation.
+- **Search:** run any of the five strategies and see each result's rank at every stage.
+
+It holds no data itself: everything goes through the API with the user's token, kept in the
+Streamlit session (an expired token returns the user to the login page). Its tests run the real
+pages with Streamlit's AppTest against a fake API (`cd frontend && pytest`), and the backend
+suite drives the frontend's API client against the real API.
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
@@ -341,4 +373,4 @@ metrics cover all 58 answerable ones). Full report: `eval/results/`.
 3. ~~Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking~~
 4. ~~Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin~~
 5. ~~Evaluation: Recall@K, MRR, faithfulness~~
-6. Streamlit frontend
+6. ~~Streamlit frontend~~
