@@ -1,5 +1,6 @@
 """Phase 2: parsing, chunking and embedding, and how the worker stores the results."""
 
+import re
 import uuid
 from pathlib import Path
 
@@ -57,6 +58,22 @@ def test_strip_boilerplate_keeps_body_text_that_merely_looks_similar():
     assert cleaned == [[body.format(i)] for i in range(6)]
 
 
+def test_page_numbers_are_removed_even_mid_page():
+    # Page 207 onwards; on two pages layout puts the number between body blocks.
+    body = "Energy decreases at successive trophic levels, so food chains rarely exceed four links."
+    pages = [
+        [body, body, body, "207", "Figure 12.1 A pond ecosystem", body, body, body],
+        [body, body, "Figure 12.2 Trophic levels", "208", body, body, body],
+        [body, body, body, "209", body, body],
+        [body, body, "210", body, body, body],
+        [body, body, "Table 3 shows 4 values", "12", body, body, body],  # a number that isn't this page's stays
+    ]
+    cleaned = strip_boilerplate(pages)
+    flat = [b for page in cleaned for b in page]
+    assert not {"207", "208", "209", "210"} & set(flat)
+    assert "12" in flat and "Figure 12.1 A pond ecosystem" in flat
+
+
 @pytest.mark.skipif(not DATA_DIR.exists(), reason="sample PDFs not present")
 def test_parser_on_real_textbook_chapter():
     parsed = PyMuPdfParser().parse(DATA_DIR / "12. Ecosystem.pdf")
@@ -64,6 +81,10 @@ def test_parser_on_real_textbook_chapter():
     assert parsed.page_count == 11 and parsed.pages_without_text == 0
     assert "2024-25" not in text  # repeated footer removed
     assert "detritus food chain" in text
+    page_texts = [" ".join(p.paragraphs) for p in parsed.pages]
+    assert not any(
+        re.search(rf"(^|\s){205 + i}(\s|$)", t) for i, t in enumerate(page_texts)
+    )  # printed page numbers (205, 206, …) gone
 
 
 # --- chunker ----------------------------------------------------------------------

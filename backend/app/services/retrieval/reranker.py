@@ -53,10 +53,29 @@ class CrossEncoderReranker:
     def score(self, query: str, passages: Sequence[str]) -> list[float]:
         if not passages:
             return []
-        logits = self.model.predict([(query, p) for p in passages], batch_size=self.batch_size, show_progress_bar=False)
-        # MS MARCO cross-encoders output a raw logit; the sigmoid maps it to [0, 1], which the
-        # answer phase can compare against a "not enough context" threshold.
-        return [1.0 / (1.0 + math.exp(-float(x))) for x in logits]
+        import torch
+
+        # Ask for raw logits explicitly. Depending on the model's saved config,
+        # sentence-transformers may already apply a sigmoid by default; applying ours on top
+        # would squash every score into 0.5-0.73 and make the relevance threshold meaningless.
+        logits = self.model.predict(
+            [(query, p) for p in passages],
+            batch_size=self.batch_size,
+            show_progress_bar=False,
+            activation_fn=torch.nn.Identity(),
+        )
+        return [sigmoid(float(x)) for x in logits]
+
+
+def sigmoid(x: float) -> float:
+    """Logit -> probability in [0, 1]. Numerically stable for large |x|; NaN stays NaN so the
+    caller can detect a broken model."""
+    if math.isnan(x):
+        return x
+    if x >= 0:
+        return 1.0 / (1.0 + math.exp(-x))
+    z = math.exp(x)
+    return z / (1.0 + z)
 
 
 class TermOverlapReranker:

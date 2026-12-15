@@ -64,6 +64,19 @@ def _signature(text: str) -> str:
     return re.sub(r"\d+", "#", text.lower()).strip()
 
 
+def _page_number_offset(pages: list[list[str]]) -> int | None:
+    """Printed page numbers rise by one per page (e.g. 207, 208, 209 on PDF pages 1, 2, 3).
+    Find that constant offset, if enough pages show it, so a page number can be removed even
+    when layout places it mid-page rather than at the top or bottom."""
+    offsets: Counter[int] = Counter()
+    for index, blocks in enumerate(pages):
+        offsets.update({int(b) - index for b in blocks if re.fullmatch(r"\d{1,4}", b)})
+    if not offsets:
+        return None
+    offset, count = offsets.most_common(1)[0]
+    return offset if count >= max(BOILERPLATE_MIN_PAGES, BOILERPLATE_SHARE * len(pages)) else None
+
+
 def strip_boilerplate(pages: list[list[str]]) -> list[list[str]]:
     """Remove running headers, footers and page numbers: blocks that recur at the top or bottom
     of many pages. Generic: no document-specific rules."""
@@ -77,8 +90,9 @@ def strip_boilerplate(pages: list[list[str]]) -> list[list[str]]:
     threshold = max(BOILERPLATE_MIN_PAGES, BOILERPLATE_SHARE * len(pages))
     repeated = {sig for sig, n in edge_counts.items() if n >= threshold}
 
+    page_number_offset = _page_number_offset(pages)
     cleaned = []
-    for blocks in pages:
+    for index, blocks in enumerate(pages):
         last = len(blocks) - 1
         kept = []
         for i, block in enumerate(blocks):
@@ -86,6 +100,8 @@ def strip_boilerplate(pages: list[list[str]]) -> list[list[str]]:
             short = len(block) <= BOILERPLATE_MAX_CHARS
             if at_edge and short and (_signature(block) in repeated or re.fullmatch(r"\d{1,4}", block)):
                 continue
+            if page_number_offset is not None and block.isdigit() and int(block) - index == page_number_offset:
+                continue  # the printed page number, wherever layout put it on the page
             kept.append(block)
         cleaned.append(kept)
     return cleaned

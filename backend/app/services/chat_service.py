@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from sqlalchemy.orm import Session
 
 from app.core.errors import InvalidInputError, ServiceUnavailableError
-from app.models import Conversation, Message, MessageRole, User
-from app.repositories import ConversationRepository, MessageRepository
+from app.models import Citation, Conversation, Message, MessageRole, User
+from app.repositories import ConversationRepository, DocumentRepository, MessageRepository
 from app.schemas.conversation import ChatRequest
 from app.services.answer_service import AnswerGenerationError, AnswerRequest, AnswerService
 from app.services.conversation_service import ConversationService
@@ -53,13 +53,15 @@ class ChatService:
             )
 
         history = self.messages.recent(conversation.id, HISTORY_TURNS)
+        # A conversation with no documents attached searches all of the user's documents.
+        scope = list(conversation.documents) or DocumentRepository(self.session).list_completed_for_owner(owner.id)
         user_message = self.messages.add(
             Message(conversation_id=conversation.id, role=MessageRole.USER, content=request.message)
         )
 
         try:
             answer = self.answer_service.generate(
-                AnswerRequest(question=request.message, history=history, documents=list(conversation.documents))
+                AnswerRequest(owner_id=owner.id, question=request.message, history=history, documents=scope)
             )
         except AnswerGenerationError as exc:
             # All or nothing: don't keep a question without its answer.
@@ -67,9 +69,31 @@ class ChatService:
             logger.warning("Answer generation failed for conversation %s: %s", conversation.id, exc)
             raise ServiceUnavailableError("The answer couldn't be generated right now; please try again") from exc
 
-        assistant_message = self.messages.add(
-            Message(conversation_id=conversation.id, role=MessageRole.ASSISTANT, content=answer.content)
+        assistant = Message(
+            conversation_id=conversation.id,
+            role=MessageRole.ASSISTANT,
+            content=answer.content,
+            status=answer.status,
+            rewritten_query=answer.rewritten_query,
+            model=answer.model,
+            latency_ms=answer.latency_ms,
+            prompt_tokens=answer.prompt_tokens,
+            completion_tokens=answer.completion_tokens,
+            retrieval_trace=answer.retrieval_trace,
+            citations=[
+                Citation(
+                    marker=c.marker,
+                    chunk_id=c.chunk_id,
+                    document_id=c.document_id,
+                    document_title=c.document_title,
+                    page_start=c.page_start,
+                    page_end=c.page_end,
+                    score=c.score,
+                )
+                for c in answer.citations
+            ],
         )
+        assistant_message = self.messages.add(assistant)
         self.conversations.touch(conversation)
         self.session.commit()
         return ChatTurn(conversation=conversation, user_message=user_message, assistant_message=assistant_message)

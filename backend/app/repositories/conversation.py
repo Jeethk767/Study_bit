@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Conversation, Message
+from app.models import Citation, Conversation, Message
 
 
 class ConversationRepository:
@@ -66,6 +66,7 @@ class MessageRepository:
         items = self.session.scalars(
             select(Message)
             .where(Message.conversation_id == conversation_id)
+            .options(selectinload(Message.citations).selectinload(Citation.chunk))
             .order_by(Message.created_at, Message.id)
             .limit(limit)
             .offset(offset)

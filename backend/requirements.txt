@@ -20,3 +20,7 @@ torch==2.15.0                   # Docker installs the CPU-only build of this ver
 
 # Phase 3: retrieval
 snowballstemmer==3.2.1          # stemming for BM25 keyword search
+
+# Phase 4: answers
+langchain-groq==1.2.1           # Groq chat models via LangChain
+httpx==0.29.0                   # YouTube Data API calls (optional plugin)

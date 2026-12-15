@@ -207,3 +207,29 @@ def test_search_validation(client, alice):
     assert search(client, alice, "x", top_k=21).status_code == 422
     assert search(client, alice, "x", strategy="magic").status_code == 422
     assert client.post("/api/search", json={"query": "x"}).status_code == 401
+
+
+def test_reranker_scores_are_stable_probabilities():
+    from app.services.retrieval.reranker import sigmoid
+
+    assert sigmoid(0) == 0.5
+    assert sigmoid(1000) == 1.0 and sigmoid(-1000) == 0.0  # no overflow on extreme logits
+    assert math.isnan(sigmoid(float("nan")))
+
+
+def test_broken_reranker_falls_back_to_hybrid_order(settings, engine, storage, vector_store, worker):
+    class NaNReranker:
+        model_name = "broken"
+
+        def score(self, query, passages):
+            return [float("nan")] * len(passages)
+
+    app = create_app(settings, storage=storage, vector_store=vector_store, reranker=NaNReranker())
+    with TestClient(app) as c:
+        headers = user_headers(c, "nan@example.com")
+        upload(c, headers, make_topic_pdf())
+        worker.process_next_job()
+        body = c.post("/api/search", headers=headers, json={"query": "Calvin cycle carbon dioxide"}).json()
+        assert body["strategy"] == "hybrid"  # honest about what actually ran
+        assert body["results"] and "Calvin cycle" in body["results"][0]["text"]
+        assert all(r["rerank_score"] is None for r in body["results"])
