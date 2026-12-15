@@ -17,3 +17,6 @@ pymupdf==2.2
 chromadb-client==1.5.9          # HTTP client only; the server runs in its own container
 sentence-transformers==6.3.0
 torch==2.15.0                   # Docker installs the CPU-only build of this version first
+
+# Phase 3: retrieval
+snowballstemmer==3.2.1          # stemming for BM25 keyword search

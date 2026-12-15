@@ -1,5 +1,6 @@
 from app.vectorstore.base import (
     NullVectorStore,
+    VectorHit,
     VectorRecord,
     VectorStore,
     VectorStoreError,
@@ -9,6 +10,7 @@ from app.vectorstore.base import (
 
 __all__ = [
     "NullVectorStore",
+    "VectorHit",
     "VectorRecord",
     "VectorStore",
     "VectorStoreError",

@@ -25,6 +25,13 @@ class VectorRecord:
     embedding: list[float]
 
 
+@dataclass(frozen=True)
+class VectorHit:
+    chunk_id: uuid.UUID
+    similarity: float  # cosine similarity, higher is closer
+    embedding: list[float] | None = None
+
+
 class VectorStore(Protocol):
     def upsert(self, records: Sequence[VectorRecord]) -> None:
         """Insert or replace vectors by chunk ID. Idempotent."""
@@ -33,6 +40,18 @@ class VectorStore(Protocol):
         """Remove every vector belonging to the document. Idempotent."""
 
     def count_document(self, document_id: uuid.UUID) -> int: ...
+
+    def query(
+        self,
+        embedding: list[float],
+        *,
+        owner_id: uuid.UUID,
+        document_ids: Sequence[uuid.UUID],
+        limit: int,
+        include_embeddings: bool = False,
+    ) -> list[VectorHit]:
+        """Nearest chunks, restricted to the owner's listed documents. The owner filter is always
+        applied, so a bug elsewhere can't leak another user's vectors."""
 
     def check_ready(self) -> None:
         """Raise VectorStoreError if the store is unreachable."""
@@ -49,6 +68,9 @@ class NullVectorStore:
 
     def count_document(self, document_id: uuid.UUID) -> int:
         return 0
+
+    def query(self, embedding, *, owner_id, document_ids, limit, include_embeddings=False) -> list[VectorHit]:
+        return []
 
     def check_ready(self) -> None:
         return None
