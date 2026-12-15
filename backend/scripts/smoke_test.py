@@ -47,6 +47,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://localhost:8000")
     parser.add_argument("--pdf", required=True, type=Path)
+    parser.add_argument("--query", help="Also search the uploaded document for this question")
     args = parser.parse_args()
     s = Smoke(args.base_url)
     pdf = args.pdf.read_bytes()
@@ -98,6 +99,20 @@ def main() -> None:
         f"      → {doc['chunk_count']} chunks; chunk 0 (p.{first['page_start']}-{first['page_end']}): {first['text'][:80]}…"
     )
     s.expect("bob reads alice's chunks", s.http.get(f"/api/documents/{doc_id}/chunks", headers=bob), 404)
+
+    if args.query:
+        found = s.expect(
+            "POST /api/search",
+            s.http.post("/api/search", headers=alice, json={"query": args.query, "document_ids": [doc_id]}),
+            200,
+        ).json()
+        s.check("search found passages", len(found["results"]) > 0, found)
+        hit = found["results"][0]
+        print(f"      → [{found['strategy']}] p.{hit['page_start']}-{hit['page_end']}: {hit['text'][:90]}…")
+        s.check(
+            "bob's search can't see alice's document",
+            s.http.post("/api/search", headers=bob, json={"query": args.query}).json()["results"] == [],
+        )
 
     listing = s.expect("GET /api/documents", s.http.get("/api/documents", headers=alice), 200).json()
     s.check("listing contains the document", [d["id"] for d in listing["items"]] == [doc_id], listing)

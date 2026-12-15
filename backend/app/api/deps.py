@@ -19,6 +19,8 @@ from app.services.auth_service import AuthService
 from app.services.chat_service import ChatService
 from app.services.conversation_service import ConversationService
 from app.services.document_service import DocumentService
+from app.services.retrieval.retriever import Retriever, Strategy
+from app.services.search_service import SearchService
 from app.storage import FileStorage
 from app.vectorstore import VectorStore
 
@@ -91,6 +93,18 @@ def get_chat_service(
     return ChatService(db, answer_service)
 
 
+def get_retriever(request: Request, db: DbSession) -> Retriever:
+    state = request.app.state
+    return Retriever(db, state.embedder, state.vector_store, state.bm25_index, state.reranker, state.retrieval_config)
+
+
+def get_search_service(
+    db: DbSession, settings: SettingsDep, retriever: Annotated[Retriever, Depends(get_retriever)]
+) -> SearchService:
+    return SearchService(db, retriever, Strategy(settings.retrieval_strategy))
+
+
 DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
+SearchServiceDep = Annotated[SearchService, Depends(get_search_service)]
 ConversationServiceDep = Annotated[ConversationService, Depends(get_conversation_service)]
 ChatServiceDep = Annotated[ChatService, Depends(get_chat_service)]

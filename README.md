@@ -4,8 +4,9 @@ A multi-user study assistant: upload PDFs, then ask questions about them in a co
 
 This rebuilds the original Streamlit prototype (kept unchanged in [`legacy/`](legacy/)) as a
 proper platform. **Done so far:** accounts, PDF uploads, conversations and chat history (phase 1),
-and real document processing: each PDF is split into page-numbered passages and embedded into
-ChromaDB (phase 2). Search and Groq answers come next; until then, chat replies with a placeholder.
+real document processing: each PDF is split into page-numbered passages and embedded into
+ChromaDB (phase 2), and hybrid search over them (phase 3). Groq answers come next; until then,
+chat replies with a placeholder.
 
 | Layer | Technology |
 |---|---|
@@ -16,6 +17,7 @@ ChromaDB (phase 2). Search and Groq answers come next; until then, chat replies 
 | PDF parsing | PyMuPDF |
 | Embeddings | Hugging Face `sentence-transformers/all-mpnet-base-v2` (PyTorch) |
 | Vector store | ChromaDB |
+| Search | Dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`) |
 | Frontend | Streamlit (later phase) |
 
 ## Project layout
@@ -31,6 +33,7 @@ backend/
     repositories/      database queries; every user-owned lookup filters by owner
     services/          business logic: auth, documents, conversations, chat
       ingestion/       parser (PDF → pages), chunker (pages → passages), embedder, pipeline
+      retrieval/       BM25, rank fusion + MMR, reranker, retriever (the search strategies)
     storage/           file storage interface + local-disk implementation
     vectorstore/       vector store interface + ChromaDB adapter
     api/               dependencies and routes
@@ -91,7 +94,8 @@ Add `--reload --reload-dir app` to the uvicorn command if you're editing code; `
 stops it restarting whenever files inside `.venv` change.
 
 The worker's **first start downloads the embedding model** (about 420 MB) from Hugging Face
-into your cache; later starts are instant. On an Apple Silicon Mac, `EMBEDDING_DEVICE=mps`
+into your cache, and the API's **first search** downloads the reranker (about 90 MB) and loads
+both models, so it takes a few seconds; later searches are fast. On an Apple Silicon Mac, `EMBEDDING_DEVICE=mps`
 in `.env` uses the GPU.
 
 Open http://localhost:8000 (it redirects to the API docs). Register, then click **Authorize**
@@ -166,6 +170,7 @@ All routes are under `/api`. Every one except register, login and health needs
 | GET | `/documents/{id}` | One document; poll this for `status`. Includes `chunk_count` once processed |
 | GET | `/documents/{id}/chunks` | The passages it was split into, with page numbers (`limit`, `offset`) |
 | DELETE | `/documents/{id}` | Delete the document, its file, chunks and vectors |
+| POST | `/search` | Find the passages that best match a query (`query`, optional `document_ids`, `top_k`, `strategy`) |
 | GET | `/conversations` | Your conversations, most recently active first |
 | POST | `/conversations` | Start one (optional `title`, `document_ids`) |
 | DELETE | `/conversations/{id}` | Delete it and its messages |
@@ -222,11 +227,29 @@ Re-processing a document replaces its chunks and vectors rather than adding dupl
 PyMuPDF is AGPL-licensed: fine for personal and open-source use. For a closed commercial
 product, swap the parser for another `PdfParser` implementation (e.g. pypdf).
 
+## Search
+
+`POST /api/search` runs one of five strategies (default `hybrid_rerank`, or pass `strategy`):
+
+| Strategy | What it does |
+|---|---|
+| `dense` | Embedding similarity in ChromaDB: finds passages with the same meaning in different words |
+| `dense_mmr` | Dense, diversified with Maximal Marginal Relevance (the original prototype's behaviour) |
+| `bm25` | Keyword search (Okapi BM25 with stemming) over chunk text in Postgres: catches exact terms, names and numbers |
+| `hybrid` | Dense and BM25 combined with Reciprocal Rank Fusion, `1 / (60 + rank)` summed over both lists |
+| `hybrid_rerank` | Hybrid, then the top 20 re-ordered by a cross-encoder that reads the query and passage together |
+
+Every result shows its position at each stage (`dense_rank`, `bm25_rank`, `fused_rank`,
+`rerank_score`) and the response includes per-stage timings, so you can see what each step
+contributed. Searches only ever cover the caller's own processed documents: the owner filter
+is applied inside ChromaDB and again when passages are loaded from Postgres, and vectors
+without a matching chunk row are ignored.
+
 ## Roadmap
 
 1. ~~Backend, database, auth, uploads, conversations~~
 2. ~~Ingestion: page-aware parsing, token-aware chunking, embeddings into ChromaDB~~
-3. Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking
+3. ~~Retrieval: dense + BM25, Reciprocal Rank Fusion, cross-encoder reranking~~
 4. Answers: Groq generation with page citations and insufficient-context handling; optional YouTube plugin
 5. Evaluation: Recall@K, MRR, faithfulness
 6. Streamlit frontend

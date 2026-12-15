@@ -60,6 +60,17 @@ class Settings(BaseSettings):
     chunk_size_tokens: int = Field(300, ge=32, le=8192)
     chunk_overlap_tokens: int = Field(50, ge=0)
 
+    # --- Retrieval ---------------------------------------------------------------
+    retrieval_strategy: Literal["dense", "dense_mmr", "bm25", "hybrid", "hybrid_rerank"] = "hybrid_rerank"
+    retrieval_candidates: int = Field(30, ge=1, le=200)  # from each of dense and BM25
+    rerank_candidates: int = Field(20, ge=1, le=100)
+    rrf_k: int = Field(60, ge=1)
+    mmr_lambda: float = Field(0.5, ge=0, le=1)
+    # "term-overlap" is for tests/offline development only; "none" disables reranking.
+    reranker_provider: Literal["cross-encoder", "term-overlap", "none"] = "cross-encoder"
+    reranker_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    bm25_cache_documents: int = Field(256, ge=1)
+
     # --- Ingestion worker -----------------------------------------------------
     worker_poll_interval_seconds: float = Field(2.0, gt=0)
     ingestion_max_attempts: int = Field(3, ge=1, le=10)

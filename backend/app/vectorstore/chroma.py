@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 import chromadb
 
-from app.vectorstore.base import VectorRecord, VectorStoreError
+from app.vectorstore.base import VectorHit, VectorRecord, VectorStoreError
 
 logger = logging.getLogger(__name__)
 
@@ -68,6 +68,41 @@ class ChromaVectorStore:
             return len(collection.get(where={"document_id": str(document_id)}, include=[])["ids"])
         except Exception as exc:
             raise VectorStoreError(f"Reading vectors failed: {exc}") from exc
+
+    def query(
+        self,
+        embedding: list[float],
+        *,
+        owner_id: uuid.UUID,
+        document_ids: Sequence[uuid.UUID],
+        limit: int,
+        include_embeddings: bool = False,
+    ) -> list[VectorHit]:
+        if not document_ids or limit < 1:
+            return []
+        collection = self._get_collection()
+        where = {
+            "$and": [
+                {"owner_id": str(owner_id)},
+                {"document_id": {"$in": [str(d) for d in document_ids]}},
+            ]
+        }
+        include = ["distances", "embeddings"] if include_embeddings else ["distances"]
+        try:
+            result = collection.query(query_embeddings=[embedding], n_results=limit, where=where, include=include)
+        except Exception as exc:
+            raise VectorStoreError(f"Vector search failed: {exc}") from exc
+        ids = result["ids"][0]
+        distances = result["distances"][0]
+        embeddings = result["embeddings"][0] if include_embeddings else [None] * len(ids)
+        return [
+            VectorHit(
+                chunk_id=uuid.UUID(i),
+                similarity=1.0 - float(d),  # Chroma returns cosine distance
+                embedding=[float(x) for x in e] if e is not None else None,
+            )
+            for i, d, e in zip(ids, distances, embeddings, strict=True)
+        ]
 
     def check_ready(self) -> None:
         self._get_collection()

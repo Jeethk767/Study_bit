@@ -22,6 +22,13 @@ class DocumentRepository:
             self.session.scalars(select(Document).where(Document.id.in_(document_ids), Document.owner_id == owner_id))
         )
 
+    def list_completed_for_owner(self, owner_id: uuid.UUID) -> list[Document]:
+        return list(
+            self.session.scalars(
+                select(Document).where(Document.owner_id == owner_id, Document.status == DocumentStatus.COMPLETED)
+            )
+        )
+
     def get_by_sha256(self, owner_id: uuid.UUID, sha256: str) -> Document | None:
         return self.session.scalar(select(Document).where(Document.owner_id == owner_id, Document.sha256 == sha256))
 
