@@ -1,2 +1,3 @@
 -r requirements.txt
 pytest==9.1.1
+onnx==1.23.2            # only for tests: exports a tiny model to check the ONNX reranker
