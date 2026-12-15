@@ -14,13 +14,14 @@ from sqlalchemy.orm import Session
 from app.core.config import Settings
 from app.core.errors import AuthenticationError
 from app.models import User
-from app.services.answer_service import AnswerService
+from app.services.answer_service import AnswerService, RagAnswerService
 from app.services.auth_service import AuthService
 from app.services.chat_service import ChatService
 from app.services.conversation_service import ConversationService
 from app.services.document_service import DocumentService
 from app.services.retrieval.retriever import Retriever, Strategy
 from app.services.search_service import SearchService
+from app.services.video_service import VideoService
 from app.storage import FileStorage
 from app.vectorstore import VectorStore
 
@@ -54,10 +55,6 @@ def get_vector_store(request: Request) -> VectorStore:
     return request.app.state.vector_store
 
 
-def get_answer_service(request: Request) -> AnswerService:
-    return request.app.state.answer_service
-
-
 def get_auth_service(db: DbSession, settings: SettingsDep) -> AuthService:
     return AuthService(db, settings)
 
@@ -87,12 +84,6 @@ def get_conversation_service(db: DbSession) -> ConversationService:
     return ConversationService(db)
 
 
-def get_chat_service(
-    db: DbSession, answer_service: Annotated[AnswerService, Depends(get_answer_service)]
-) -> ChatService:
-    return ChatService(db, answer_service)
-
-
 def get_retriever(request: Request, db: DbSession) -> Retriever:
     state = request.app.state
     return Retriever(db, state.embedder, state.vector_store, state.bm25_index, state.reranker, state.retrieval_config)
@@ -104,7 +95,27 @@ def get_search_service(
     return SearchService(db, retriever, Strategy(settings.retrieval_strategy))
 
 
+def get_answer_service(
+    request: Request, settings: SettingsDep, retriever: Annotated[Retriever, Depends(get_retriever)]
+) -> AnswerService:
+    state = request.app.state
+    if state.answer_service is not None:  # supplied explicitly (tests)
+        return state.answer_service
+    return RagAnswerService(retriever, state.chat_model, state.rewrite_model, settings)
+
+
+def get_chat_service(
+    db: DbSession, answer_service: Annotated[AnswerService, Depends(get_answer_service)]
+) -> ChatService:
+    return ChatService(db, answer_service)
+
+
+def get_video_service(request: Request, db: DbSession, settings: SettingsDep) -> VideoService:
+    return VideoService(db, request.app.state.video_provider, settings)
+
+
 DocumentServiceDep = Annotated[DocumentService, Depends(get_document_service)]
+VideoServiceDep = Annotated[VideoService, Depends(get_video_service)]
 SearchServiceDep = Annotated[SearchService, Depends(get_search_service)]
 ConversationServiceDep = Annotated[ConversationService, Depends(get_conversation_service)]
 ChatServiceDep = Annotated[ChatService, Depends(get_chat_service)]

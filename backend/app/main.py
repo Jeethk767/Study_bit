@@ -16,11 +16,13 @@ from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware, UploadSizeLimitMiddleware
 from app.db.session import create_db_engine, create_session_factory
-from app.services.answer_service import AnswerService, PlaceholderAnswerService
+from app.services.answer_service import AnswerService
+from app.services.generation.llm import ChatModel, build_chat_models
 from app.services.ingestion.embedder import Embedder, build_embedder
 from app.services.retrieval.bm25 import BM25Index
 from app.services.retrieval.reranker import Reranker, build_reranker
 from app.services.retrieval.retriever import RetrievalConfig
+from app.services.video_service import VideoProvider, build_video_provider
 from app.storage import FileStorage, LocalFileStorage
 from app.vectorstore import VectorStore, build_vector_store
 
@@ -35,6 +37,8 @@ def create_app(
     answer_service: AnswerService | None = None,
     embedder: Embedder | None = None,
     reranker: Reranker | None | object = _DEFAULT,
+    chat_model: ChatModel | None | object = _DEFAULT,
+    video_provider: VideoProvider | None | object = _DEFAULT,
 ) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level)
@@ -63,7 +67,12 @@ def create_app(
     app.state.session_factory = create_session_factory(engine)
     app.state.storage = storage
     app.state.vector_store = vector_store or build_vector_store(settings)
-    app.state.answer_service = answer_service or PlaceholderAnswerService()
+    app.state.answer_service = answer_service  # None: built per request from the pieces below
+    if chat_model is _DEFAULT:
+        app.state.chat_model, app.state.rewrite_model = build_chat_models(settings)
+    else:
+        app.state.chat_model = app.state.rewrite_model = chat_model
+    app.state.video_provider = build_video_provider(settings) if video_provider is _DEFAULT else video_provider
     # Models load lazily on the first search, so the API starts quickly.
     app.state.embedder = embedder or build_embedder(settings)
     app.state.reranker = build_reranker(settings) if reranker is _DEFAULT else reranker
