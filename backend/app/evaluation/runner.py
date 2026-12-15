@@ -81,8 +81,9 @@ class EvalReport:
 
 
 class EvaluationRunner:
-    def __init__(self, components: EvalComponents):
+    def __init__(self, components: EvalComponents, pause_seconds: float = 0.0):
         self.c = components
+        self.pause_seconds = pause_seconds  # between questions, to stay under provider rate limits
         self._bm25 = BM25Index()
 
     # --- 1. documents ---------------------------------------------------------------------
@@ -216,6 +217,8 @@ class EvaluationRunner:
         with self.c.session_factory() as session:
             service = RagAnswerService(self._retriever(session), self.c.chat_model, self.c.chat_model, self.c.settings)
             for number, item in enumerate(items, start=1):
+                if number > 1 and self.pause_seconds:
+                    time.sleep(self.pause_seconds)
                 logger.info("Answering %d/%d: %s", number, len(items), item.id)
                 started = time.perf_counter()
                 try:
@@ -225,6 +228,7 @@ class EvaluationRunner:
                         )
                     )
                 except AnswerGenerationError as exc:
+                    logger.warning("Answer failed for %s: %s", item.id, exc)
                     rows.append(
                         {"id": item.id, "question": item.question, "answerable": item.answerable, "error": str(exc)}
                     )
@@ -252,6 +256,7 @@ class EvaluationRunner:
                     row["faithfulness"] = judgement.score
                     row["claims"] = judgement.claims
                     if judgement.error:
+                        logger.warning("Judge failed for %s: %s", item.id, judgement.error)
                         row["judge_error"] = judgement.error
                 rows.append(row)
 
@@ -260,9 +265,15 @@ class EvaluationRunner:
         refusals = refusal_scores([r["status"] == "insufficient_context" for r in ok], [r["answerable"] for r in ok])
         faith = [r["faithfulness"] for r in ok if r.get("faithfulness") is not None]
         cites = [r["citation_accuracy"] for r in ok if r.get("citation_accuracy") is not None]
+        judge_errors = [r["judge_error"] for r in ok if r.get("judge_error")]
+        answer_errors = [r["error"] for r in rows if "error" in r]
         summary = {
             "questions": len(rows),
-            "errors": len(rows) - len(ok),
+            "unanswerable_questions": sum(1 for r in rows if not r["answerable"]),
+            "errors": len(answer_errors),
+            "first_error": answer_errors[0] if answer_errors else None,
+            "judge_errors": len(judge_errors),
+            "first_judge_error": judge_errors[0] if judge_errors else None,
             "answered": sum(1 for r in ok if r["status"] == "answered"),
             "faithfulness": round(mean(faith), 4) if faith else None,
             "judged_answers": len(faith),
@@ -317,7 +328,7 @@ class EvaluationRunner:
         owner, documents = self.prepare_documents(items, data_dir)
         report.retrieval, report.retrieval_details, best = self.run_retrieval(items, owner, documents, strategies, ks)
 
-        if best and len(best) == len(items):
+        if best and len(best) == len(items) and any(not i.answerable for i in items):
             sweep = threshold_sweep(best, [i.answerable for i in items], THRESHOLDS)
             report.threshold_sweep = [vars(x) for x in sweep]
             chosen = best_threshold(sweep)

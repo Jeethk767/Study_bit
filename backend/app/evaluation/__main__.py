@@ -2,7 +2,7 @@
 
     python -m app.evaluation                      # retrieval + answers (needs GROQ_API_KEY)
     python -m app.evaluation --skip-answers       # retrieval only: no LLM calls, no cost
-    python -m app.evaluation --limit 10           # quick try on the first 10 questions
+    python -m app.evaluation --limit 10           # quick try on 10 questions (same answerable/unanswerable mix)
 
 Uses the same .env, database, ChromaDB and models as the app. Documents are processed for a
 dedicated evaluation account, so your own documents and conversations are untouched.
@@ -15,7 +15,7 @@ from pathlib import Path
 from app.core.config import REPO_ROOT, get_settings
 from app.core.logging import configure_logging
 from app.db.session import create_db_engine, create_session_factory
-from app.evaluation.dataset import load_dataset
+from app.evaluation.dataset import load_dataset, take_sample
 from app.evaluation.report import to_markdown, write_report
 from app.evaluation.runner import EvalComponents, EvaluationRunner
 from app.services.generation.llm import GroqChatModel, build_chat_models
@@ -43,7 +43,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--k", nargs="+", type=int, default=[1, 3, 5, 10])
     parser.add_argument("--skip-answers", action="store_true", help="retrieval metrics only (no LLM calls)")
     parser.add_argument("--judge-model", help="Groq model for the faithfulness judge (default: the answer model)")
-    parser.add_argument("--limit", type=int, help="only the first N questions")
+    parser.add_argument("--limit", type=int, help="only N questions (keeps the answerable/unanswerable mix)")
+    parser.add_argument("--max-retries", type=int, default=6, help="Groq retries per call, with backoff (rate limits)")
+    parser.add_argument("--pause", type=float, default=0.0, help="seconds to wait between questions")
     return parser.parse_args()
 
 
@@ -53,7 +55,8 @@ def main() -> None:
     configure_logging(settings.log_level)
     logging.getLogger("httpx").setLevel(logging.WARNING)
 
-    items = load_dataset(args.dataset)[: args.limit]
+    items = take_sample(load_dataset(args.dataset), args.limit)
+    settings = settings.model_copy(update={"llm_max_retries": args.max_retries})
     engine = create_db_engine(settings)
     session_factory = create_session_factory(engine)
     storage = LocalFileStorage(settings.storage_dir)
@@ -76,10 +79,12 @@ def main() -> None:
                 model=args.judge_model,
                 timeout=settings.llm_timeout_seconds,
                 max_retries=settings.llm_max_retries,
+                max_tokens=2000,
             )
 
     runner = EvaluationRunner(
-        EvalComponents(
+        pause_seconds=args.pause,
+        components=EvalComponents(
             session_factory=session_factory,
             settings=settings,
             storage=storage,
@@ -89,7 +94,7 @@ def main() -> None:
             process_queue=worker.process_next_job,
             chat_model=chat_model,
             judge_model=judge_model,
-        )
+        ),
     )
     ks = sorted(set(args.k))
     report = runner.run(

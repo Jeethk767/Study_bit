@@ -258,3 +258,37 @@ def test_markdown_handles_retrieval_only_reports():
 
 
 assert TOPIC_PAGES  # the mini dataset's pages follow tests.helpers.TOPIC_PAGES' order
+
+
+def test_sample_keeps_unanswerable_questions():
+    from app.evaluation.dataset import take_sample
+
+    items = load_dataset(REPO / "eval" / "datasets" / "ncert_biology.jsonl")
+    sample = take_sample(items, 20)
+    assert len(sample) == 20
+    assert 2 <= sum(not i.answerable for i in sample) <= 4  # same mix as the full set (10 of 68)
+    assert take_sample(items, None) == items
+    assert sum(not i.answerable for i in take_sample(items, 3)) == 1
+
+
+def test_judge_and_answer_failures_are_reported(
+    settings, engine, session_factory, storage, vector_store, worker, mini_dataset
+):
+    class FailingJudge:
+        model_name = "failing"
+
+        def complete(self, messages, *, max_tokens=None):
+            from app.services.generation.llm import LLMError
+
+            raise LLMError("RateLimitError: 429 tokens per minute exceeded")
+
+    items, data_dir = mini_dataset
+    runner = EvaluationRunner(components(settings, session_factory, storage, vector_store, worker, FailingJudge()))
+    report = runner.run(
+        items, data_dir, dataset_name="mini", strategies=[Strategy.HYBRID_RERANK], ks=[1], with_answers=True
+    )
+    answers = report.answers
+    assert answers["judge_errors"] == answers["answered"] > 0
+    assert "429" in answers["first_judge_error"] and answers["faithfulness"] is None
+    markdown = to_markdown(report, [1])
+    assert "Judge calls that failed" in markdown and "429 tokens per minute" in markdown

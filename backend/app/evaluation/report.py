@@ -90,9 +90,15 @@ def to_markdown(report: EvalReport, ks: list[int]) -> str:
             f"| Unanswerable questions correctly refused (refusal recall) | {_pct(a['refusal_recall'])} |",
             f"| Refusals that were correct (refusal precision) | {_pct(a['refusal_precision'])} |",
             f"| Answerable questions wrongly refused | {_pct(a['false_refusal_rate'])} |",
-            f"| Errors | {a['errors']} |",
+            f"| Answers that failed (e.g. rate limits) | {a['errors']} |",
+            f"| Judge calls that failed | {a.get('judge_errors', 0)} |",
             f"| Average latency | {a['avg_latency_ms']:.0f} ms |",
         ]
+        if not a.get("unanswerable_questions"):
+            lines += ["", "_No unanswerable questions in this run, so the refusal rows only show wrong refusals._"]
+        for label, key in (("First answer error", "first_error"), ("First judge error", "first_judge_error")):
+            if a.get(key):
+                lines += ["", f"**{label}:** `{a[key][:300]}`"]
 
     default = report.retrieval_details.get("hybrid_rerank") or next(iter(report.retrieval_details.values()), [])
     misses = [r for r in default if not r.get(f"hit@{min(5, max(ks))}")]

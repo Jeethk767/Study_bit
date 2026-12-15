@@ -39,6 +39,20 @@ class EvalItem(BaseModel):
         return {(r.document, page) for r in self.relevant for page in r.pages}
 
 
+def take_sample(items: list[EvalItem], limit: int | None) -> list[EvalItem]:
+    """The first `limit` questions, keeping the dataset's mix of answerable and unanswerable
+    ones (a plain slice of the first N would contain only answerable questions, which makes
+    every refusal metric meaningless)."""
+    if limit is None or limit >= len(items):
+        return items
+    unanswerable = [i for i in items if not i.answerable]
+    answerable = [i for i in items if i.answerable]
+    n_unanswerable = round(limit * len(unanswerable) / len(items))
+    if unanswerable and limit >= 2:
+        n_unanswerable = max(1, n_unanswerable)
+    return answerable[: limit - n_unanswerable] + unanswerable[:n_unanswerable]
+
+
 def load_dataset(path: Path) -> list[EvalItem]:
     items = []
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
